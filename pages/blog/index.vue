@@ -112,7 +112,7 @@ import { toSiteUrl } from "~/utils/site";
 
 const { app: { baseURL } } = useRuntimeConfig();
 const localePath = useLocalePath();
-const {locale} = useI18n();
+const {locale, t} = useI18n();
 const {articles} = useTravelContent();
 const posts = computed(() => articles.value);
 const featuredPost = computed(() => posts.value[0]!);
@@ -120,7 +120,7 @@ const remainingPosts = computed(() => posts.value.slice(1));
 
 useSeoMeta({
     title: computed(() => locale.value === "en" ? "Travel advice and notes · Travel Journal" : "Consejos y notas de viaje · Blog de Viajes"),
-    description: computed(() => locale.value === "en" ? "Practical stories for choosing a destination, planning a budget and travelling with lighter luggage." : "Artículos prácticos para elegir destino, preparar el presupuesto y viajar con un equipaje más ligero."),
+    description: computed(() => t("blog.intro")),
     ogTitle: computed(() => locale.value === "en" ? "Travel advice and notes" : "Consejos y notas de viaje"),
     ogDescription: computed(() => locale.value === "en" ? "Practical stories for making better travel decisions." : "Artículos prácticos para preparar viajes con mejores decisiones."),
     ogImage: computed(() => toSiteUrl(articles.value[0]?.imagen)),

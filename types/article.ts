@@ -6,6 +6,7 @@ export interface ArticleSection {
 
 export interface TravelArticle {
     slug: string;
+    destinationId?: string;
     titulo: string;
     resumen: string;
     introduccion: string;

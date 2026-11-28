@@ -1,6 +1,9 @@
 import type { TravelArticle } from "~/types/article";
 
-export const articles: readonly TravelArticle[] = [
+import { cityArticles } from "./city-stories";
+import { destinations } from "./destinations";
+
+export const planningArticles: readonly TravelArticle[] = [
     {
         slug: "travel-on-a-budget",
         titulo: "Viajar con presupuesto sin renunciar al viaje",
@@ -114,5 +117,7 @@ export const articles: readonly TravelArticle[] = [
         ],
     },
 ];
+
+export const articles: readonly TravelArticle[] = [...cityArticles("es", destinations), ...planningArticles];
 
 export const findArticleBySlug = (slug: string) => articles.find((article) => article.slug === slug);

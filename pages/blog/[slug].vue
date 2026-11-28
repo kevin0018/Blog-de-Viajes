@@ -72,6 +72,13 @@
                         </li>
                     </ul>
                 </section>
+                <NuxtLink
+                    v-if="article.destinationId"
+                    :to="localePath(`/destinations/${article.destinationId}`)"
+                    class="inline-flex items-center gap-3 border-b border-spain-red py-2 font-bold text-spain-red hover:text-spain-wine"
+                >
+                    {{ $t('destinations.fullGuide') }} <Icon name="mdi:arrow-right" class="size-5"/>
+                </NuxtLink>
             </div>
         </div>
     </article>
