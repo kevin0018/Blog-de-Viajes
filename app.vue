@@ -1,11 +1,6 @@
 <template>
     <div class="app-wrapper">
-        <AppHeader
-            :compact="compactHeader"
-            :full-screen="contactPage"
-            :home="homePage"
-            :slim="detailPage"
-        />
+        <AppHeader :home="homePage" />
         <main>
             <NuxtPage />
         </main>
@@ -26,11 +21,6 @@ useHead(() => ({
     meta: head.value.meta,
 }));
 const homePage = computed(() => localeRoutePath.value === "/");
-const contactPage = computed(() => localeRoutePath.value === "/contact");
-const detailPage = computed(() => (
-    localeRoutePath.value.startsWith("/blog/") || localeRoutePath.value.startsWith("/destinations/")
-));
-const compactHeader = computed(() => localeRoutePath.value !== "/" && !contactPage.value);
 </script>
 
 <style>

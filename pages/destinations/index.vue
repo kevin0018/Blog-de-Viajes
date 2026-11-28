@@ -1,8 +1,8 @@
 <template>
     <section class="bg-spain-paper px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
-        <div class="mx-auto mb-12 max-w-3xl text-center lg:mb-16">
-            <p class="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-spain-red">{{ $t('hero.kicker') }}</p>
-            <h1 class="section-title mt-3 text-[2.75rem] font-bold leading-none sm:text-5xl">{{ $t('destinations.title') }}</h1>
+        <div class="mx-auto mb-8 grid max-w-[90rem] gap-x-10 lg:grid-cols-2 lg:items-end">
+            <p class="editorial-label lg:col-span-2">{{ $t('hero.kicker') }}</p>
+            <h1 class="section-title mt-3 text-[2.75rem] font-bold leading-none sm:text-7xl">{{ $t('destinations.title') }}</h1>
             <p class="mt-6 text-base leading-7 text-spain-ink/70 sm:text-lg">
                 {{ $t('destinations.intro') }}
             </p>
@@ -46,7 +46,7 @@
                 :class="destino.layout"
                 :aria-label="$t('destinations.quickGuide', {name: destino.nombre})"
                 aria-haspopup="dialog"
-                class="destination-card group relative min-h-[18rem] overflow-hidden rounded-3xl border border-spain-sand/70 bg-spain-ink text-left shadow-lg transition-transform duration-300 active:scale-[0.99] md:min-h-0"
+                class="destination-card group relative min-h-[18rem] overflow-hidden bg-spain-ink text-left transition-transform duration-300 active:scale-[0.99] md:min-h-0"
                 @click="openDestination(destino)"
             >
                 <OptimizedImage
@@ -62,7 +62,7 @@
                 <div class="absolute inset-0 bg-gradient-to-t from-spain-ink via-spain-ink/25 to-transparent"/>
 
                 <div class="absolute left-5 top-5">
-                    <span class="rounded-full bg-spain-yellow px-3 py-1 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-spain-ink shadow">
+                    <span class="bg-spain-yellow px-3 py-1 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-spain-ink shadow">
                         {{ destino.pais }}
                     </span>
                 </div>
@@ -141,7 +141,7 @@
                     </p>
                     <h2
                         :id="`destination-title-${activeDestination.id}`"
-                        class="mt-3 text-4xl font-bold text-spain-wine sm:text-5xl"
+                        class="mt-3 text-4xl font-bold text-spain-wine sm:text-7xl"
                     >
                         {{ activeDestination.nombre }}
                     </h2>

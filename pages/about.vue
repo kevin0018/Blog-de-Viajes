@@ -3,7 +3,7 @@
         <div class="mx-auto max-w-[90rem]">
             <header class="grid gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(24rem,1.3fr)] lg:items-start">
                 <div class="lg:sticky lg:top-24">
-                    <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-spain-red">
+                    <p class="editorial-label">
                         {{ $t('about.kicker') }}
                     </p>
                     <h1 class="mt-4 text-[2.8rem] font-bold leading-[0.94] text-spain-wine sm:text-7xl">
@@ -21,7 +21,7 @@
                 </div>
             </header>
 
-            <figure class="relative mt-12 min-h-[24rem] overflow-hidden rounded-[1.5rem] bg-spain-ink sm:mt-16 sm:min-h-[28rem] lg:min-h-[42rem] lg:rounded-[2rem]">
+            <figure class="relative mt-12 min-h-[24rem] overflow-hidden bg-spain-ink sm:mt-16 sm:min-h-[28rem] lg:min-h-[42rem]">
                 <picture>
                     <source type="image/avif" :srcset="`${baseURL}assets/images/about-960.avif 960w, ${baseURL}assets/images/about-1440.avif 1440w, ${baseURL}assets/images/about.avif 1920w`" sizes="100vw">
                     <source type="image/webp" :srcset="`${baseURL}assets/images/about-960.webp 960w, ${baseURL}assets/images/about-1440.webp 1440w, ${baseURL}assets/images/about.webp 1920w`" sizes="100vw">
@@ -36,7 +36,7 @@
                     >
                 </picture>
                 <div class="absolute inset-0 bg-gradient-to-r from-spain-ink/65 via-transparent to-transparent"/>
-                <blockquote class="absolute bottom-12 left-5 right-5 max-w-lg text-2xl font-bold leading-tight text-white sm:bottom-12 sm:left-12 sm:right-auto sm:text-4xl">
+                <blockquote class="absolute bottom-12 left-5 right-5 max-w-lg font-display text-2xl italic font-bold leading-tight text-white sm:bottom-12 sm:left-12 sm:right-auto sm:text-4xl">
                     {{ $t('about.quote') }}
                 </blockquote>
                 <figcaption class="absolute bottom-4 right-5 text-xs text-white/70">

@@ -10,7 +10,7 @@
             </nuxt-link>
 
             <div class="mt-10 grid min-w-0 gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(20rem,0.8fr)] lg:items-end">
-                <figure class="relative min-h-[21rem] overflow-hidden rounded-3xl bg-spain-ink sm:min-h-[28rem] lg:min-h-[40rem]">
+                <figure class="relative min-h-[21rem] overflow-hidden bg-spain-ink sm:min-h-[28rem] lg:min-h-[40rem]">
                     <OptimizedImage
                         :src="`${baseURL}${destination.imagen}`"
                         :alt="destination.alt"
@@ -35,7 +35,7 @@
                 </figure>
 
                 <header class="min-w-0 pb-3">
-                    <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-spain-red">
+                    <p class="editorial-label">
                         {{ destination.pais }}
                     </p>
                     <h1 class="mt-4 min-w-0 [overflow-wrap:anywhere] text-[2.8rem] font-bold leading-none text-spain-wine sm:text-6xl lg:text-7xl">
@@ -46,11 +46,11 @@
                     </p>
 
                     <dl class="mt-8 grid grid-cols-2 gap-3">
-                        <div class="rounded-2xl border border-spain-sand bg-spain-yellow/10 p-4">
+                        <div class="border-t-2 border-spain-red py-4">
                             <dt class="font-mono text-xs uppercase tracking-wider text-spain-red">{{ $t('destinations.idealStay') }}</dt>
                             <dd class="mt-2 font-semibold">{{ destination.estancia }}</dd>
                         </div>
-                        <div class="rounded-2xl border border-spain-sand bg-spain-yellow/10 p-4">
+                        <div class="border-t-2 border-spain-red py-4">
                             <dt class="font-mono text-xs uppercase tracking-wider text-spain-red">{{ $t('destinations.bestTime') }}</dt>
                             <dd class="mt-2 font-semibold">{{ destination.mejorEpoca }}</dd>
                         </div>
@@ -64,7 +64,7 @@
                     <li
                         v-for="(plan, index) in destination.planes"
                         :key="plan"
-                        class="rounded-2xl border border-spain-sand bg-spain-yellow/10 p-6"
+                        class="border-t-4 border-spain-yellow bg-spain-surface p-6"
                     >
                         <span class="font-mono text-xs font-semibold text-spain-red">{{ $t('guide.stop') }} {{ index + 1 }}</span>
                         <p class="mt-4 leading-7 text-spain-ink/80">{{ plan }}</p>

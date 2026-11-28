@@ -1,16 +1,16 @@
 <template>
-    <section class="contact-stage relative z-20 flex items-center px-4 pb-12 pt-24 sm:px-6 sm:pb-16 lg:px-12">
+    <section class="flex min-h-[70svh] items-center bg-spain-paper px-5 py-14 sm:px-8 lg:py-24">
         <div class="mx-auto grid w-full min-w-0 max-w-md items-center gap-7 sm:max-w-xl lg:max-w-6xl lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-            <div class="min-w-0 text-center text-white lg:text-left">
-                <h1 class="mx-auto max-w-xl text-4xl font-bold leading-tight sm:text-5xl lg:mx-0 lg:text-6xl">
+            <div class="min-w-0 text-spain-ink">
+                <h1 class="mx-auto max-w-xl text-6xl font-bold leading-none text-spain-red sm:text-7xl lg:mx-0 lg:text-8xl">
                     {{ $t('contact.title') }}
                 </h1>
-                <p class="mx-auto mt-5 max-w-lg text-base leading-7 text-white/80 sm:text-lg lg:mx-0">
+                <p class="mx-auto mt-5 max-w-lg text-base leading-7 text-spain-ink/80 sm:text-lg lg:mx-0">
                     {{ $t('contact.lead') }}
                 </p>
             </div>
 
-            <aside class="w-full min-w-0 rounded-[1.75rem] border border-spain-yellow/50 bg-spain-paper/95 p-6 text-center shadow-2xl backdrop-blur-sm sm:p-8 lg:text-left">
+            <aside class="w-full min-w-0 contact-postcard border border-spain-sand bg-spain-surface p-7 sm:p-12">
                 <h2 class="text-2xl font-bold text-spain-wine sm:text-3xl">{{ $t('contact.cardTitle') }}</h2>
                 <p class="mt-3 text-sm leading-6 text-spain-ink/70 sm:text-base">
                     {{ $t('contact.cardCopy') }}
@@ -21,7 +21,7 @@
                         href="https://github.com/kevin0018"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-spain-red px-6 py-3 font-semibold text-white transition-colors hover:bg-spain-wine"
+                        class="inline-flex min-h-12 items-center justify-center gap-2 bg-spain-red px-6 py-3 font-semibold text-white transition-colors hover:bg-spain-wine"
                     >
                         <Icon name="mdi:github" class="h-5 w-5"/>
                         {{ $t('contact.profile') }}
@@ -30,7 +30,7 @@
                         href="https://github.com/kevin0018/Blog-de-Viajes/issues/new"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-spain-red px-6 py-3 font-semibold text-spain-red transition-colors hover:bg-spain-yellow/20"
+                        class="inline-flex min-h-12 items-center justify-center gap-2 border border-spain-red px-6 py-3 font-semibold text-spain-red transition-colors hover:bg-spain-yellow/20"
                     >
                         <Icon name="mdi:map-marker-plus-outline" class="h-5 w-5"/>
                         {{ $t('contact.suggest') }}
@@ -64,17 +64,9 @@ useJsonLd({
 </script>
 
 <style scoped>
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · genre: editorial travel notebook · macrostructure: split contact stage · design-system: design.md · designed-as-app */
-
-.contact-stage {
-    min-height: max(100vh, 64rem);
-    margin-top: calc(-1 * max(100vh, 64rem));
-}
-
-@media (min-width: 64rem) {
-    .contact-stage {
-        min-height: max(100vh, 46rem);
-        margin-top: calc(-1 * max(100vh, 46rem));
-    }
+.contact-postcard {
+    border-top: .65rem solid transparent;
+    border-image: repeating-linear-gradient(125deg, var(--color-spain-red) 0 1rem, var(--color-spain-paper) 1rem 2rem, var(--color-spain-yellow) 2rem 3rem, var(--color-spain-paper) 3rem 4rem) 10 0 0;
+    box-shadow: .5rem .5rem 0 var(--color-spain-sand);
 }
 </style>

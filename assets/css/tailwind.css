@@ -1,19 +1,6 @@
 @import "tailwindcss";
 
-@theme {
-  --font-display: "Bodoni Moda", Georgia, serif;
-  --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
-  --font-utility: "IBM Plex Mono", ui-monospace, monospace;
-
-  --color-spain-red: #aa151b;
-  --color-spain-wine: #6f0d13;
-  --color-spain-yellow: #f1bf00;
-  --color-spain-gold: #d89e00;
-  --color-spain-paper: #fff9e8;
-  --color-spain-surface: #fffdf7;
-  --color-spain-sand: #e8d8a8;
-  --color-spain-ink: #251a16;
-}
+@import "../../tokens.css";
 
 @layer base {
   html {
@@ -63,5 +50,62 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .cover-spread {
+    display: grid;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding: clamp(1.25rem, 3.4vw, 3.25rem);
+    gap: clamp(1.75rem, 4vw, 4rem);
+    border-bottom: 1px solid var(--color-spain-sand);
+  }
+
+  .cover-story { align-self: center; padding-block: 1rem; }
+  .editorial-label {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    font: 600 .72rem/1.5 var(--font-utility);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--color-spain-red);
+  }
+  .editorial-label::before {
+    content: "";
+    width: 2.25rem;
+    height: .3rem;
+    background: var(--color-spain-yellow);
+  }
+  .cover-title {
+    margin-top: clamp(1.4rem, 3vw, 3rem);
+    font-size: clamp(3.4rem, 6.5vw, 6.35rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.065em;
+  }
+  .cover-title em { color: var(--color-spain-red); }
+  .cover-title::after {
+    content: "";
+    display: block;
+    width: 9rem;
+    height: .28rem;
+    margin: .85rem 0 1.5rem;
+    background: var(--color-spain-yellow);
+    transform: rotate(-1.5deg);
+  }
+  :lang(en) .cover-title { font-size: clamp(2.75rem, 5.15vw, 5rem); }
+  .cover-photo { position: relative; isolation: isolate; min-height: clamp(17rem, 44vw, 34rem); }
+  .cover-caption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 4rem clamp(1.25rem, 3vw, 3rem) 1.5rem;
+    background: linear-gradient(transparent, rgb(22 15 10 / 88%));
+    color: white;
+  }
+  @media (min-width: 54rem) {
+    .cover-spread { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
   }
 }

@@ -1,6 +1,5 @@
 <template>
-    <section class="relative overflow-hidden rounded-[1.5rem] bg-spain-ink px-5 py-8 text-white sm:rounded-[2rem] sm:px-8 lg:px-10 lg:py-10">
-        <div class="absolute right-0 top-0 h-44 w-44 translate-x-1/3 -translate-y-1/3 rounded-full border border-spain-yellow/30"/>
+    <section class="relative overflow-hidden border-t-4 border-spain-yellow bg-spain-ink px-5 py-8 text-white sm:px-8 lg:px-10 lg:py-10">
         <div class="relative grid gap-10 lg:grid-cols-[minmax(15rem,0.68fr)_minmax(0,1.32fr)]">
             <header>
                 <h2 class="text-4xl font-bold leading-tight sm:text-5xl">
@@ -60,14 +59,13 @@
                         <p class="font-mono text-xs uppercase tracking-wider text-white/50">{{ $t('planner.route') }}</p>
                         <p class="mt-1 text-lg font-semibold">{{ selectedStops.length }} {{ $t('planner.stops') }} · {{ days }} {{ $t('planner.days') }}</p>
                     </div>
-                    <span class="font-mono text-xs text-white/50">{{ destination.id.toUpperCase() }} / 01</span>
                 </div>
 
                 <ol v-if="selectedStops.length" class="mt-5 grid gap-3">
                     <li
                         v-for="(stop, index) in selectedStops"
                         :key="stop.id"
-                        class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-2xl bg-spain-surface p-4 text-spain-ink sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-4 sm:p-5"
+                        class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 border-l-4 border-spain-yellow bg-spain-surface p-4 text-spain-ink sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-4 sm:p-5"
                     >
                         <span class="flex h-10 w-10 items-center justify-center rounded-full bg-spain-yellow font-mono text-sm font-bold">
                             {{ index + 1 }}

@@ -1,7 +1,7 @@
 <template>
-  <footer class="bg-spain-wine text-white py-8">
+  <footer class="bg-spain-ink text-white py-10">
     <div class="container mx-auto px-4">
-      <!-- Sección principal del footer -->
+      <p class="mb-6 border-b border-white/25 pb-5 text-center font-display text-4xl italic lg:text-left">{{ $t('brand') }}</p>
       <div class="flex flex-col lg:flex-row justify-between items-center lg:items-start space-y-6 lg:space-y-0">
         <!-- Información del blog -->
         <div class="text-center lg:text-left">
@@ -20,6 +20,7 @@
         <!-- Navegación -->
         <nav class="flex flex-col lg:flex-row space-y-2 lg:space-y-0 lg:space-x-8 text-center lg:text-left">
           <nuxt-link :to="localePath('/')" class="text-sm lg:text-base hover:text-spain-yellow">{{ $t('nav.home') }}</nuxt-link>
+          <nuxt-link :to="localePath('/blog')" class="text-sm lg:text-base hover:text-spain-yellow">{{ $t('nav.blog') }}</nuxt-link>
           <nuxt-link :to="localePath('/about')" class="text-sm lg:text-base hover:text-spain-yellow">{{ $t('nav.about') }}</nuxt-link>
           <nuxt-link :to="localePath('/destinations')" class="text-sm lg:text-base hover:text-spain-yellow">{{ $t('nav.destinations') }}</nuxt-link>
           <nuxt-link :to="localePath('/contact')" class="text-sm lg:text-base hover:text-spain-yellow">{{ $t('nav.contact') }}</nuxt-link>

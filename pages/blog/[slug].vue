@@ -9,19 +9,19 @@
                 {{ $t('blog.back') }}
             </nuxt-link>
 
-            <header class="mt-10 max-w-4xl">
-                <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-spain-red">
+            <header class="mx-auto mt-10 max-w-4xl text-center">
+                <p class="editorial-label justify-center">
                     {{ article.categoria }}
                 </p>
                 <h1 class="mt-4 text-4xl font-bold leading-tight text-spain-wine sm:text-5xl lg:text-6xl">
                     {{ article.titulo }}
                 </h1>
-                <p class="mt-6 max-w-3xl text-lg leading-8 text-spain-ink/75">
+                <p class="mx-auto mt-6 max-w-3xl text-lg leading-8 text-spain-ink/75">
                     {{ article.introduccion }}
                 </p>
             </header>
 
-            <figure class="mt-12 overflow-hidden rounded-2xl border border-spain-sand bg-spain-sand/30">
+            <figure class="mt-12 overflow-hidden border-b border-spain-sand">
                 <OptimizedImage
                     :src="`${baseURL}${article.imagen}`"
                     :alt="article.alt"
@@ -65,7 +65,7 @@
                         <li
                             v-for="point in section.puntos"
                             :key="point"
-                            class="flex gap-3 rounded-xl border border-spain-sand bg-spain-yellow/10 px-4 py-3 leading-7"
+                            class="flex gap-3 border-l-2 border-spain-yellow bg-spain-surface px-4 py-3 leading-7"
                         >
                             <Icon name="mdi:map-marker-outline" class="mt-1 h-5 w-5 shrink-0 text-spain-red"/>
                             <span>{{ point }}</span>

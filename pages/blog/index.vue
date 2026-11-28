@@ -3,7 +3,7 @@
         <div class="mx-auto max-w-[90rem]">
             <header class="grid gap-8 border-b border-spain-sand pb-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(20rem,0.75fr)] lg:items-end">
                 <div>
-                    <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-spain-red">
+                    <p class="editorial-label">
                         {{ $t('blog.kicker') }}
                     </p>
                     <h1 class="mt-4 max-w-4xl text-[2.8rem] font-bold leading-[0.94] text-spain-wine sm:text-7xl lg:text-8xl">
@@ -21,7 +21,7 @@
             </header>
 
             <article class="relative mt-12 grid overflow-hidden border-b border-spain-sand pb-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(22rem,0.85fr)] lg:items-stretch">
-                <figure class="relative min-h-[20rem] overflow-hidden rounded-t-[2rem] bg-spain-ink sm:min-h-[24rem] lg:min-h-[36rem] lg:rounded-l-[2rem] lg:rounded-tr-none">
+                <figure class="relative min-h-[20rem] overflow-hidden bg-spain-ink sm:min-h-[24rem] lg:min-h-[36rem]">
                     <OptimizedImage
                         :src="`${baseURL}${featuredPost.imagen}`"
                         :alt="featuredPost.alt"
@@ -77,7 +77,7 @@
                         height="320"
                         loading="lazy"
                         decoding="async"
-                        class="aspect-[3/2] w-full rounded-2xl object-cover"
+                        class="aspect-[3/2] w-full object-cover"
                     />
                     <div>
                         <p class="font-mono text-xs font-semibold uppercase tracking-wider text-spain-red">

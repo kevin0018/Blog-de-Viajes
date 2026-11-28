@@ -33,15 +33,11 @@ test("keeps the home experience still when reduced motion is requested", async (
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
 
-    const animationName = await page.locator(".hero-line").first().evaluate(
-        (element) => getComputedStyle(element).animationName,
-    );
-    const routeOffset = await page.locator(".route-path").evaluate(
-        (element) => getComputedStyle(element).strokeDashoffset,
-    );
-
-    expect(animationName).toBe("none");
-    expect(routeOffset).toBe("0px");
+    const title = page.locator("#home-hero-title");
+    await expect(title).toBeVisible();
+    await expect(title).toHaveCSS("animation-name", "none");
+    await page.getByRole("link", { name: "Barcelona", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Barcelona", exact: true })).toBeVisible();
 });
 
 test("does not reset a manual scroll after opening the travel journal", async ({ page }) => {

@@ -4,7 +4,6 @@
                 <div class="mx-auto max-w-[90rem]">
                     <div v-reveal class="mb-9 flex flex-col gap-4 border-b border-spain-sand pb-6 lg:flex-row lg:items-end lg:justify-between">
                         <div>
-                            <p class="mb-2 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-spain-red">{{ $t('hero.kicker') }}</p>
                             <h2 class="section-title text-[2.45rem] font-bold leading-[0.95] sm:text-4xl">{{ $t('home.destinationsTitle') }}</h2>
                         </div>
                         <p class="max-w-xl text-sm leading-6 text-spain-ink/70 sm:text-base">
@@ -36,7 +35,7 @@
                                 v-for="(destino, index) in destinos"
                                 :key="index"
                                 v-reveal="index * 90"
-                                class="group flex w-[82vw] max-w-80 flex-shrink-0 snap-center flex-col overflow-hidden rounded-2xl border border-spain-sand bg-spain-surface shadow-lg sm:w-80 xl:w-auto xl:max-w-none"
+                                class="group flex w-[82vw] max-w-80 flex-shrink-0 snap-center flex-col overflow-hidden border-b border-spain-sand sm:w-80 xl:w-auto xl:max-w-none"
                             >
                                 <div class="overflow-hidden">
                                     <OptimizedImage
@@ -49,9 +48,9 @@
                                         class="h-52 w-full object-cover transition duration-500 group-hover:scale-[1.03] xl:h-56"
                                     />
                                 </div>
-                                <div class="flex flex-1 flex-col p-6">
+                                <div class="flex flex-1 flex-col py-5">
                                     <div class="mb-4 flex items-center justify-between gap-3">
-                                        <h3 class="text-xl font-bold">{{ destino.nombre }}</h3>
+                                        <h3 class="font-display text-3xl font-bold"><NuxtLink :to="localePath(`/destinations/${destino.id}`)" class="hover:text-spain-red hover:underline">{{ destino.nombre }}</NuxtLink></h3>
                                         <span class="shrink-0 rounded-full bg-spain-yellow/25 px-3 py-1 font-mono text-[0.68rem] font-semibold uppercase tracking-wider text-spain-wine">
                                             {{ destino.estancia }}
                                         </span>
@@ -106,7 +105,7 @@
                     decoding="async"
                     class="absolute inset-0 h-full w-full object-cover object-center"
                 />
-                <div class="absolute inset-0 bg-spain-wine/65"/>
+                <div class="absolute inset-0 bg-spain-ink/65"/>
                 <div
                     class="relative z-10 mx-auto max-w-3xl text-center"
                 >
@@ -195,7 +194,7 @@ useSeoMeta({
     description: computed(() => locale.value === "en" ? "Discover destinations, read practical advice and build an itinerary you can save and share." : "Descubre destinos, lee consejos prácticos y construye un itinerario que puedes guardar y compartir."),
     ogTitle: computed(() => locale.value === "en" ? "Travel Journal · Guides and escapes at your own pace" : "Blog de Viajes · Guías y escapadas a tu ritmo"),
     ogDescription: computed(() => locale.value === "en" ? "Destinations, stories and a planner for creating an escape at your own pace." : "Destinos, lecturas y un planificador para preparar escapadas a tu ritmo."),
-    ogImage: toSiteUrl("assets/images/header-bg-1920.webp"),
+    ogImage: toSiteUrl("assets/images/barcelona.jpg"),
     ogType: "website",
     twitterCard: "summary_large_image",
 });

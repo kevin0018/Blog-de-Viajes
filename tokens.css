@@ -1,0 +1,14 @@
+@theme {
+  --font-display: "Bodoni Moda", Georgia, serif;
+  --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-utility: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-spain-red: #b62c20;
+  --color-spain-wine: #80251d;
+  --color-spain-yellow: #ffc849;
+  --color-spain-gold: #bb8613;
+  --color-spain-paper: #faf7ee;
+  --color-spain-surface: #fffdf8;
+  --color-spain-sand: #d9cfc1;
+  --color-spain-ink: #30241e;
+}
