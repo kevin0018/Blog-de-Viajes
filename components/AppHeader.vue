@@ -5,7 +5,7 @@
         </div>
         <section v-if="home && coverCity" aria-labelledby="home-hero-title" class="cover-spread">
             <div class="cover-story">
-                <p class="editorial-label">{{ $t('hero.kicker') }}</p>
+                <p class="editorial-label">{{ $t('hero.kicker', {count: destinations.length}) }}</p>
                 <h1 id="home-hero-title" class="cover-title">
                     <span class="block">{{ $t('hero.title1') }}</span>
                     <em class="block">{{ $t('hero.title2') }}</em>
@@ -129,7 +129,7 @@
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 
 defineProps({home: Boolean});
-const {findDestination} = useTravelContent();
+const {findDestination, destinations} = useTravelContent();
 const coverCity = computed(() => findDestination("barcelona"));
 const { app: { baseURL } } = useRuntimeConfig();
 const route = useRoute();
@@ -146,7 +146,7 @@ const mobileMenuPanel = ref(null);
 const mobileMenuTrigger = ref(null);
 
 const navLinks = computed(() => [
-    {label: t("nav.destinations"), hint: t("nav.destinationsHint"), icon: "mdi:map-marker-path", to: localePath("/destinations")},
+    {label: t("nav.destinations"), hint: t("nav.destinationsHint", {count: destinations.value.length}), icon: "mdi:map-marker-path", to: localePath("/destinations")},
     {label: t("nav.blog"), hint: t("nav.blogHint"), icon: "mdi:notebook-outline", to: localePath("/blog")},
     {label: t("nav.about"), hint: t("nav.aboutHint"), icon: "mdi:account-outline", to: localePath("/about")},
     {label: t("nav.contact"), hint: t("nav.contactHint"), icon: "mdi:message-text-outline", to: localePath("/contact")},

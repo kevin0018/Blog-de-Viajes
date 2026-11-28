@@ -1,7 +1,7 @@
 <template>
     <section class="bg-spain-paper px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
         <div class="mx-auto mb-8 grid max-w-[90rem] gap-x-10 lg:grid-cols-2 lg:items-end">
-            <p class="editorial-label lg:col-span-2">{{ $t('hero.kicker') }}</p>
+            <p class="editorial-label lg:col-span-2">{{ $t('hero.kicker', {count: destinations.length}) }}</p>
             <h1 class="section-title mt-3 text-[2.75rem] font-bold leading-none sm:text-7xl">{{ $t('destinations.title') }}</h1>
             <p class="mt-6 text-base leading-7 text-spain-ink/70 sm:text-lg">
                 {{ $t('destinations.intro') }}
@@ -61,10 +61,11 @@
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-spain-ink via-spain-ink/25 to-transparent"/>
 
-                <div class="absolute left-5 top-5">
+                <div class="absolute inset-x-4 top-4 flex flex-wrap items-start justify-between gap-2">
                     <span class="bg-spain-yellow px-3 py-1 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-spain-ink shadow">
                         {{ destino.pais }}
                     </span>
+                    <span class="bg-spain-ink/80 px-2 py-1 text-xs text-white">{{ $t('common.photoBy') }} {{ destino.autor }}</span>
                 </div>
 
                 <div class="absolute inset-x-0 bottom-0 p-6 text-white sm:p-7">
@@ -291,8 +292,8 @@ const destinos = computed(() => destinations.value.filter((destination) => {
 
 useSeoMeta({
     title: computed(() => locale.value === "en" ? "Destinations and city guides · Travel Journal" : "Destinos y guías de ciudad · Blog de Viajes"),
-    description: computed(() => locale.value === "en" ? "Compare six destinations by duration, season, budget and style before building an itinerary." : "Compara seis destinos por duración, época, nivel de gasto y estilo antes de construir tu itinerario."),
-    ogTitle: computed(() => locale.value === "en" ? "Six destinations, six travel rhythms" : "Seis destinos, seis ritmos de viaje"),
+    description: computed(() => locale.value === "en" ? "Compare destinations by duration, season, budget and style before building an itinerary." : "Compara destinos por duración, época, nivel de gasto y estilo antes de construir tu itinerario."),
+    ogTitle: computed(() => locale.value === "en" ? "City guides for your next trip" : "Guías de ciudades para tu próximo viaje"),
     ogDescription: computed(() => locale.value === "en" ? "Filter cities and start a route you can adapt, save and share." : "Filtra ciudades y empieza una ruta que puedes adaptar, guardar y compartir."),
     ogImage: toSiteUrl("assets/images/londres.webp"),
     ogType: "website",

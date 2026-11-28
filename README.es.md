@@ -14,7 +14,7 @@ en un itinerario práctico, persistente y compartible.
 
 ## Funcionalidades destacadas
 
-- Filtra seis destinos por duración, época, presupuesto y estilo de viaje.
+- Filtra nueve destinos por duración, época, presupuesto y estilo de viaje.
 - Abre una guía tipada con contexto editorial y puntos de partida sugeridos.
 - Construye un itinerario de 1, 3 o 5 días añadiendo, eliminando y reordenando
   paradas.

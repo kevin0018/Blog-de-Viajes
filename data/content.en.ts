@@ -9,7 +9,67 @@ const destinationCopy: Record<string, Pick<Destination, "nombre" | "pais" | "alt
     tokyo: {nombre: "Tokyo", pais: "Japan", alt: "Tokyo skyscrapers and neon signs at night", descripcion: "Tradition and neon coexist in a city that can never be explored in only one way.", estancia: "5–6 days", mejorEpoca: "Spring or autumn", planes: ["Contrast Asakusa's temples with Shinjuku's neon.", "Explore Yanaka and its small shops early in the day.", "Reach an observation deck at sunset to understand the city's scale."], stops: [{id: "asakusa", title: "Asakusa", description: "Temples and shopping streets as the district wakes up."}, {id: "yanaka", title: "Yanaka", description: "Low houses, workshops and a more intimate Tokyo."}, {id: "shibuya", title: "Shibuya", description: "Crossings, rooftops and the contemporary pulse of the city."}, {id: "meiji", title: "Meiji Shrine", description: "A quiet walk among trees before reaching Harajuku."}, {id: "shinjuku", title: "Shinjuku", description: "Neon, alleys and an observation deck to end the day."}]},
     london: {nombre: "London", pais: "United Kingdom", alt: "Big Ben and the Houses of Parliament beside the Thames", descripcion: "Markets, museums and characterful neighbourhoods to explore without watching the clock.", estancia: "4 days", mejorEpoca: "May, June or September", planes: ["Follow the Thames from Westminster to Borough Market.", "Choose one major museum and leave room for a nearby neighbourhood.", "Save a morning for the stalls and façades of Notting Hill."], stops: [{id: "westminster", title: "Westminster", description: "Parliament, the abbey and the start of a walk by the Thames."}, {id: "borough-market", title: "Borough Market", description: "Food, industrial architecture and a lively atmosphere."}, {id: "south-kensington", title: "South Kensington", description: "Choose one museum and give it time."}, {id: "notting-hill", title: "Notting Hill", description: "Colourful façades and Portobello stalls early in the day."}, {id: "greenwich", title: "Greenwich", description: "A river boat, the park and views over London's skyline."}]},
     "new-york": {nombre: "New York", pais: "United States", alt: "The Empire State Building and New York skyline at dusk", descripcion: "Skyscrapers, endless neighbourhoods and an energy that changes at every corner.", estancia: "5 days", mejorEpoca: "May, June or October", planes: ["Cross Brooklyn Bridge early and have breakfast on the other side.", "Spend an afternoon in Central Park and one major museum.", "Watch night fall over Manhattan from an observation deck."], stops: [{id: "brooklyn-bridge", title: "Brooklyn Bridge", description: "Cross early towards DUMBO with Manhattan behind you."}, {id: "central-park", title: "Central Park", description: "A long pause between neighbourhoods and avenues."}, {id: "high-line", title: "High Line", description: "Architecture, elevated gardens and Manhattan's west side."}, {id: "lower-east-side", title: "Lower East Side", description: "Small shops, cafés and layers of immigrant history."}, {id: "top-of-the-rock", title: "Top of the Rock", description: "The skyline as night begins to fall."}]},
-    barcelona: {nombre: "Barcelona", pais: "Spain", alt: "Aerial view of Barcelona's streets and buildings", descripcion: "Architecture, sea and streets with a life of their own between Eixample and the coast.", estancia: "3 days", mejorEpoca: "May, June or September", planes: ["Walk through Eixample following its modernist façades.", "Get lost in El Born and continue towards the seafront.", "Climb Montjuïc late in the day and watch the light change."], stops: [{id: "eixample", title: "Eixample", description: "A modernist route through courtyards, chamfered corners and grand façades."}, {id: "born", title: "El Born", description: "Medieval streets, small workshops and hidden squares."}, {id: "barceloneta", title: "Barceloneta", description: "From the market to the sea at the neighbourhood's pace."}, {id: "gracia", title: "Gràcia", description: "Local squares on a different scale from the monumental centre."}, {id: "montjuic", title: "Montjuïc", description: "Gardens, culture and the last light over city and port."}]}
+    barcelona: {nombre: "Barcelona", pais: "Spain", alt: "Aerial view of Barcelona's streets and buildings", descripcion: "Architecture, sea and streets with a life of their own between Eixample and the coast.", estancia: "3 days", mejorEpoca: "May, June or September", planes: ["Walk through Eixample following its modernist façades.", "Get lost in El Born and continue towards the seafront.", "Climb Montjuïc late in the day and watch the light change."], stops: [{id: "eixample", title: "Eixample", description: "A modernist route through courtyards, chamfered corners and grand façades."}, {id: "born", title: "El Born", description: "Medieval streets, small workshops and hidden squares."}, {id: "barceloneta", title: "Barceloneta", description: "From the market to the sea at the neighbourhood's pace."}, {id: "gracia", title: "Gràcia", description: "Local squares on a different scale from the monumental centre."}, {id: "montjuic", title: "Montjuïc", description: "Gardens, culture and the last light over city and port."}]},
+    lisbon: {
+        nombre: "Lisbon",
+        pais: "Portugal",
+        alt: "A yellow tram rounds a corner between Lisbon façades.",
+        descripcion: "From Alfama’s lanes to the Tagus waterfront, the best reason to climb another hill is the view on the way down.",
+        estancia: "3 days",
+        mejorEpoca: "Spring or autumn",
+        planes: [
+            "Climb through Alfama and pause at Santa Luzia to trace the rooftops down to the Tagus.",
+            "Walk down from Chiado to Praça do Comércio and follow the arcades around the square.",
+            "Leave an afternoon for Belém and take a pastel de nata down to the river.",
+        ],
+        stops: [
+            { id: "alfama", title: "Alfama", description: "Narrow stairways and lines of washing on the way to the lookout." },
+            { id: "santa-luzia", title: "Santa Luzia", description: "Tiled walls and a terrace above the rooftops." },
+            { id: "chiado", title: "Chiado", description: "Bookshops and cafés between cobbled squares." },
+            { id: "praca-comercio", title: "Praça do Comércio", description: "Walk beneath the arcades to the quayside." },
+            { id: "belem", title: "Belém", description: "Follow the waterfront west of the city centre." },
+        ],
+    },
+    marrakech: {
+        nombre: "Marrakech",
+        pais: "Morocco",
+        alt: "The Koutoubia minaret framed by an arch and palm trees.",
+        descripcion: "The Koutoubia minaret helps you find your bearings between the lanes of the medina and the squares where artisans work.",
+        estancia: "3 days",
+        mejorEpoca: "Spring or autumn",
+        planes: [
+            "Start in the Koutoubia gardens and continue on foot to Jemaa el-Fna.",
+            "Follow the sounds of the workshops through the souk to the dyers’ quarter.",
+            "Spend a morning in Bahia Palace’s courtyards before walking into the Mellah.",
+        ],
+        stops: [
+            { id: "koutoubia", title: "Koutoubia", description: "Circle the minaret through the gardens." },
+            { id: "jemaa", title: "Jemaa el-Fna", description: "Return at dusk to see the square change pace." },
+            { id: "souk", title: "Souk Semmarine", description: "A covered lane leading into the souks." },
+            { id: "bahia", title: "Palais Bahia", description: "Wander between open courtyards and rooms with painted ceilings." },
+            { id: "mellah", title: "Mellah", description: "Explore the lanes of the old Jewish quarter." },
+        ],
+    },
+    istanbul: {
+        nombre: "Istanbul",
+        pais: "Türkiye",
+        alt: "Galata Tower rises at the end of an Istanbul street.",
+        descripcion: "Follow the city across the water, from the domes of Sultanahmet to Kadıköy’s markets, with a ferry ride in between.",
+        estancia: "4 days",
+        mejorEpoca: "Spring or autumn",
+        planes: [
+            "Walk through Sultanahmet and head downhill into Gülhane Park.",
+            "Cross Galata Bridge from Eminönü and climb towards the tower through Karaköy.",
+            "Take a ferry to Kadıköy and walk through the market towards Moda.",
+        ],
+        stops: [
+            { id: "sultanahmet", title: "Sultanahmet", description: "Stand between Hagia Sophia and the Blue Mosque." },
+            { id: "gulhane", title: "Gülhane", description: "Shaded paths below the walls of Topkapı." },
+            { id: "galata", title: "Galata", description: "Climb the streets that converge on the tower." },
+            { id: "kadikoy", title: "Kadıköy", description: "Step off the ferry and find the pickle stalls near the market." },
+            { id: "moda", title: "Moda", description: "Finish by the water on the Asian side." },
+        ],
+    },
 };
 
 export const englishDestinations: readonly Destination[] = spanishDestinations.map((destination) => ({...destination, ...destinationCopy[destination.id]}));
