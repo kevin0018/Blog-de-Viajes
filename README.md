@@ -14,7 +14,7 @@ into a practical, persistent, and shareable itinerary.
 
 ## Highlights
 
-- Filter nine destinations by trip length, season, budget, and travel style.
+- Filter 18 destinations by trip length, season, budget, and travel style.
 - Open a typed city guide with editorial context and suggested starting points.
 - Build a 1, 3, or 5-day itinerary by adding, removing, and reordering stops.
 - Restore a trip from versioned local storage or share its exact state through

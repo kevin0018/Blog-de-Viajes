@@ -70,6 +70,366 @@ const destinationCopy: Record<string, Pick<Destination, "nombre" | "pais" | "alt
             { id: "moda", title: "Moda", description: "Finish by the water on the Asian side." },
         ],
     },
+    "athens": {
+        nombre: "Athens",
+        pais: "Greece",
+        alt: "The Parthenon on the Acropolis in Athens.",
+        descripcion: "From the marble of the Acropolis, the streets narrow into Plaka. Over the hill, Koukaki’s cafés are reason enough to linger.",
+        estancia: "3 days",
+        mejorEpoca: "Spring or autumn",
+        planes: [
+            "Explore the southern slope of the Acropolis, then look closely at the reliefs in the museum.",
+            "Follow Adrianou from Monastiraki to the first steps into Plaka.",
+            "Climb Philopappos Hill for a side view of the Parthenon in the evening light.",
+        ],
+        stops: [
+            {
+                id: "acropolis",
+                title: "Acropolis",
+                description: "Pale stone and columns above the city.",
+            },
+            {
+                id: "plaka",
+                title: "Plaka",
+                description: "Narrow lanes at the foot of the rock.",
+            },
+            {
+                id: "monastiraki",
+                title: "Monastiraki",
+                description: "Market stalls, railway lines and busy squares meet here.",
+            },
+            {
+                id: "koukaki",
+                title: "Koukaki",
+                description: "Stop at a pavement café south of the museum.",
+            },
+            {
+                id: "filopapo",
+                title: "Philopappos Hill",
+                description: "Stone paths with views back to the Acropolis.",
+            },
+        ],
+    },
+    "prague": {
+        nombre: "Prague",
+        pais: "Czechia",
+        alt: "People crossing Charles Bridge in Prague.",
+        descripcion: "The Vltava joins the two halves of this walk. Towers and clocks line one bank, with baroque courtyards and little islands on the other.",
+        estancia: "3 days",
+        mejorEpoca: "Spring or autumn",
+        planes: [
+            "Cross Charles Bridge early and take the steps down to Kampa.",
+            "Climb Nerudova Street from Malá Strana to the castle courtyards.",
+            "Leave Old Town Square by a side street and find your way back to the river.",
+        ],
+        stops: [
+            {
+                id: "charles-bridge",
+                title: "Charles Bridge",
+                description: "A gallery of statues between two towers.",
+            },
+            {
+                id: "kampa",
+                title: "Kampa",
+                description: "A detour along a side channel of the Vltava.",
+            },
+            {
+                id: "mala-strana",
+                title: "Malá Strana",
+                description: "Sloping streets with baroque doorways.",
+            },
+            {
+                id: "hrad",
+                title: "Prague Castle",
+                description: "A chain of courtyards above the rooftops.",
+            },
+            {
+                id: "old-town",
+                title: "Old Town Square",
+                description: "Walk beyond the clock to see the painted façades.",
+            },
+        ],
+    },
+    "copenhagen": {
+        nombre: "Copenhagen",
+        pais: "Denmark",
+        alt: "Colourful houses along the Nyhavn canal.",
+        descripcion: "Nyhavn’s quays open onto low bridges, brick courtyards and boats moored outside people’s homes.",
+        estancia: "3 days",
+        mejorEpoca: "Spring or summer",
+        planes: [
+            "Leave Nyhavn by the Inner Harbour Bridge and walk into Christianshavn.",
+            "Take a picnic to the King’s Garden and walk around Rosenborg Castle.",
+            "Cross to Islands Brygge for a waterfront view of the city.",
+        ],
+        stops: [
+            {
+                id: "nyhavn",
+                title: "Nyhavn",
+                description: "A quay lined with old wooden boats.",
+            },
+            {
+                id: "christianshavn",
+                title: "Christianshavn",
+                description: "Quiet canals tucked behind the harbour.",
+            },
+            {
+                id: "rosenborg",
+                title: "Rosenborg",
+                description: "Copper towers in the King’s Garden.",
+            },
+            {
+                id: "torvehallerne",
+                title: "Torvehallerne",
+                description: "Two market halls to put together lunch.",
+            },
+            {
+                id: "brygge",
+                title: "Islands Brygge",
+                description: "An open stretch of harbour for sitting in the sun.",
+            },
+        ],
+    },
+    "kyoto": {
+        nombre: "Kyoto",
+        pais: "Japan",
+        alt: "A path between orange torii gates at Fushimi Inari.",
+        descripcion: "Fushimi Inari’s gates and the banks of the Kamo can fill a day in Kyoto. Save another for the slopes of Higashiyama.",
+        estancia: "4 days",
+        mejorEpoca: "Spring or autumn",
+        planes: [
+            "Start at Fushimi Inari and choose how far to climb before returning through the woods.",
+            "Walk downhill from Kiyomizu-dera through the streets of Higashiyama.",
+            "Finish beside the Kamo and look for dinner in the streets parallel to the river.",
+        ],
+        stops: [
+            {
+                id: "inari",
+                title: "Fushimi Inari",
+                description: "Vermilion gates mark the way uphill.",
+            },
+            {
+                id: "kiyomizu",
+                title: "Kiyomizu-dera",
+                description: "A wooden terrace perched on the hillside.",
+            },
+            {
+                id: "higashiyama",
+                title: "Higashiyama",
+                description: "Sloping lanes, deep eaves and pottery workshops.",
+            },
+            {
+                id: "nishiki",
+                title: "Nishiki Market",
+                description: "Choose a stall and taste something at the counter.",
+            },
+            {
+                id: "kamo",
+                title: "Kamo River",
+                description: "A level riverside walk after the hills.",
+            },
+        ],
+    },
+    "seoul": {
+        nombre: "Seoul",
+        pais: "South Korea",
+        alt: "Gyeongbokgung’s tiled roofs beneath a wooded mountain in Seoul.",
+        descripcion: "Mountains rise behind Gyeongbokgung’s gates. A few neighbourhoods away, steps lead below street level to the Cheonggyecheon stream.",
+        estancia: "5 days",
+        mejorEpoca: "Spring or autumn",
+        planes: [
+            "Cross Gyeongbokgung’s courtyards and continue to Seochon’s workshops.",
+            "Walk down to Cheonggyecheon and follow the water to a stairway near Gwangjang.",
+            "Spend an afternoon around Insadong and stop at a teahouse.",
+        ],
+        stops: [
+            {
+                id: "gyeongbokgung",
+                title: "Gyeongbokgung",
+                description: "Successive courtyards frame the mountain.",
+            },
+            {
+                id: "seochon",
+                title: "Seochon",
+                description: "Small workshops west of the palace.",
+            },
+            {
+                id: "insadong",
+                title: "Insadong",
+                description: "Look for courtyards hidden behind shopfronts.",
+            },
+            {
+                id: "cheonggyecheon",
+                title: "Cheonggyecheon",
+                description: "Follow the water below the traffic.",
+            },
+            {
+                id: "gwangjang",
+                title: "Gwangjang Market",
+                description: "Mung bean pancakes sizzle on market griddles.",
+            },
+        ],
+    },
+    "mexico-city": {
+        nombre: "Mexico City",
+        pais: "Mexico",
+        alt: "The Palacio de Bellas Artes in Mexico City.",
+        descripcion: "From the centre’s volcanic-stone façades to Coyoacán’s squares, give each neighbourhood a day of its own.",
+        estancia: "5 days",
+        mejorEpoca: "Spring or winter",
+        planes: [
+            "Walk down Madero from the Zócalo to Bellas Artes and rest in the Alameda.",
+            "Set aside a day for Chapultepec, alternating museum galleries with leafy paths.",
+            "Start at Coyoacán market and walk between Plaza Hidalgo and Jardín Centenario.",
+        ],
+        stops: [
+            {
+                id: "zocalo",
+                title: "Zócalo",
+                description: "Find your bearings in the historic centre’s main square.",
+            },
+            {
+                id: "bellas-artes",
+                title: "Bellas Artes",
+                description: "A colourful dome beside the Alameda.",
+            },
+            {
+                id: "chapultepec",
+                title: "Chapultepec",
+                description: "Woodland, museums and paths beside the lake.",
+            },
+            {
+                id: "roma-norte",
+                title: "Roma Norte",
+                description: "Walk among early twentieth-century façades.",
+            },
+            {
+                id: "coyoacan",
+                title: "Coyoacán",
+                description: "A market and tree-shaded squares.",
+            },
+        ],
+    },
+    "buenos-aires": {
+        nombre: "Buenos Aires",
+        pais: "Argentina",
+        alt: "Colourful façades and visitors in La Boca.",
+        descripcion: "The scenery changes block by block. One trip can take in La Boca’s painted sheet metal and the bookshops along Corrientes.",
+        estancia: "5 days",
+        mejorEpoca: "Spring or autumn",
+        planes: [
+            "Begin in Plaza de Mayo and follow the cobbled streets of San Telmo.",
+            "Spend a morning on Caminito looking at façades and stepping into a workshop.",
+            "Choose a stretch of Corrientes and pair a bookshop visit with a slice of pizza.",
+        ],
+        stops: [
+            {
+                id: "plaza-mayo",
+                title: "Plaza de Mayo",
+                description: "A starting point surrounded by historic buildings.",
+            },
+            {
+                id: "san-telmo",
+                title: "San Telmo",
+                description: "Cobbles, a market and interior courtyards.",
+            },
+            {
+                id: "caminito",
+                title: "Caminito",
+                description: "Painted sheet-metal houses in La Boca.",
+            },
+            {
+                id: "corrientes",
+                title: "Avenida Corrientes",
+                description: "Theatre marquees and bookshops.",
+            },
+            {
+                id: "palermo",
+                title: "Palermo parks",
+                description: "Lakes and paths for a slower afternoon.",
+            },
+        ],
+    },
+    "cape-town": {
+        nombre: "Cape Town",
+        pais: "South Africa",
+        alt: "Visitors on a mountaintop in Cape Town.",
+        descripcion: "The mountain helps you find your bearings even when cloud covers the summit. Below lie the houses of Bo-Kaap and the Sea Point promenade.",
+        estancia: "5 days",
+        mejorEpoca: "Spring or summer",
+        planes: [
+            "Pair a walk through Company’s Garden with the sloping streets of Bo-Kaap.",
+            "Follow Sea Point along the water and choose a bench to watch the surf.",
+            "Keep a clear morning for Table Mountain and save the harbour for when cloud rolls in.",
+        ],
+        stops: [
+            {
+                id: "table-mountain",
+                title: "Table Mountain",
+                description: "A plateau above the city and ocean.",
+            },
+            {
+                id: "bo-kaap",
+                title: "Bo-Kaap",
+                description: "Painted houses on steep streets.",
+            },
+            {
+                id: "companys-garden",
+                title: "Company’s Garden",
+                description: "Pause beneath tall trees in the city centre.",
+            },
+            {
+                id: "sea-point",
+                title: "Sea Point",
+                description: "A promenade facing the Atlantic.",
+            },
+            {
+                id: "waterfront",
+                title: "V&A Waterfront",
+                description: "Quays and docks at the foot of the city.",
+            },
+        ],
+    },
+    "sydney": {
+        nombre: "Sydney",
+        pais: "Australia",
+        alt: "Sydney Opera House beside the harbour.",
+        descripcion: "In Sydney a ferry doubles as a lookout. Between Circular Quay and Manly, office towers give way to headlands and beaches.",
+        estancia: "5 days",
+        mejorEpoca: "Spring or autumn",
+        planes: [
+            "Walk around the Opera House from Circular Quay and follow the gardens to Mrs Macquarie’s Point.",
+            "Take the ferry to Manly and walk from the wharf across to the ocean beach.",
+            "Explore the stairways and lanes of The Rocks before returning to the quay.",
+        ],
+        stops: [
+            {
+                id: "quay",
+                title: "Circular Quay",
+                description: "Watch the ferries set the harbour’s rhythm.",
+            },
+            {
+                id: "opera",
+                title: "Sydney Opera House",
+                description: "Circle the roofs to see how their outline changes.",
+            },
+            {
+                id: "gardens",
+                title: "Royal Botanic Garden",
+                description: "Tree-lined paths lead back to the bay.",
+            },
+            {
+                id: "rocks",
+                title: "The Rocks",
+                description: "Stone steps near the harbour bridge.",
+            },
+            {
+                id: "manly",
+                title: "Manly",
+                description: "Walk from the ferry landing to the surf.",
+            },
+        ],
+    },
 };
 
 export const englishDestinations: readonly Destination[] = spanishDestinations.map((destination) => ({...destination, ...destinationCopy[destination.id]}));
