@@ -1,81 +1,62 @@
 <template>
-    <article class="bg-spain-paper px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
-        <div class="mx-auto max-w-[90rem]">
-            <nuxt-link
-                :to="localePath('/destinations')"
-                class="inline-flex items-center gap-2 font-semibold text-spain-red transition-colors hover:text-spain-wine"
-            >
-                <Icon name="mdi:arrow-left" class="h-5 w-5"/>
-                {{ $t('destinations.back') }}
-            </nuxt-link>
+    <article class="mx-auto max-w-[82rem] px-5 pb-16 pt-6 sm:px-8 lg:px-12">
+        <NuxtLink :to="localePath('/destinations')" class="inline-flex items-center gap-2 py-2 text-sm font-semibold text-spain-red hover:underline">
+            <Icon name="mdi:arrow-left" class="size-4"/>
+            {{ $t('destinations.back') }}
+        </NuxtLink>
 
-            <div class="mt-10 grid min-w-0 gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(20rem,0.8fr)] lg:items-end">
-                <figure class="relative min-h-[21rem] overflow-hidden bg-spain-ink sm:min-h-[28rem] lg:min-h-[40rem]">
-                    <OptimizedImage
-                        :src="`${baseURL}${destination.imagen}`"
-                        :alt="destination.alt"
-                        :style="{ objectPosition: destination.posicionImagen }"
-                        width="1200"
-                        height="900"
-                        fetchpriority="high"
-                        decoding="async"
-                        class="absolute inset-0 h-full w-full object-cover"
-                    />
-                    <div class="absolute inset-0 bg-gradient-to-t from-spain-ink/65 via-transparent to-transparent"/>
-                    <figcaption class="absolute bottom-5 left-5 text-xs text-white/75">
-                        {{ $t('common.photoBy') }}
-                        <a :href="destination.creditoAutorUrl" target="_blank" rel="noopener noreferrer" class="underline hover:text-spain-yellow">
-                            {{ destination.autor }}
-                        </a>
-                        {{ $t('common.on') }}
-                        <a :href="destination.creditoUnsplashUrl" target="_blank" rel="noopener noreferrer" class="underline hover:text-spain-yellow">
-                            Unsplash
-                        </a>
-                    </figcaption>
-                </figure>
-
-                <header class="min-w-0 pb-3">
-                    <p class="editorial-label">
-                        {{ destination.pais }}
-                    </p>
-                    <h1 class="mt-4 min-w-0 [overflow-wrap:anywhere] text-[2.8rem] font-bold leading-none text-spain-wine sm:text-6xl lg:text-7xl">
-                        {{ destination.nombre }}
-                    </h1>
-                    <p class="mt-6 max-w-2xl text-lg leading-8 text-spain-ink/75">
-                        {{ destination.descripcion }}
-                    </p>
-
-                    <dl class="mt-8 grid grid-cols-2 gap-3">
-                        <div class="border-t-2 border-spain-red py-4">
-                            <dt class="font-mono text-xs uppercase tracking-wider text-spain-red">{{ $t('destinations.idealStay') }}</dt>
-                            <dd class="mt-2 font-semibold">{{ destination.estancia }}</dd>
-                        </div>
-                        <div class="border-t-2 border-spain-red py-4">
-                            <dt class="font-mono text-xs uppercase tracking-wider text-spain-red">{{ $t('destinations.bestTime') }}</dt>
-                            <dd class="mt-2 font-semibold">{{ destination.mejorEpoca }}</dd>
-                        </div>
-                    </dl>
-                </header>
-            </div>
-
-            <section class="mx-auto mt-14 max-w-5xl border-t border-spain-sand pt-10 sm:mt-20 sm:pt-12">
-                <h2 class="text-3xl font-bold text-spain-wine sm:text-4xl">{{ $t('guide.startingPoints') }}</h2>
-                <ol class="mt-8 grid gap-5 lg:grid-cols-3">
-                    <li
-                        v-for="(plan, index) in destination.planes"
-                        :key="plan"
-                        class="border-t-4 border-spain-yellow bg-spain-surface p-6"
-                    >
-                        <span class="font-mono text-xs font-semibold text-spain-red">{{ $t('guide.stop') }} {{ index + 1 }}</span>
-                        <p class="mt-4 leading-7 text-spain-ink/80">{{ plan }}</p>
-                    </li>
-                </ol>
-            </section>
-
-            <div class="mt-14 sm:mt-20">
-                <TripPlanner :destination="destination"/>
-            </div>
+        <div class="guide-cover">
+            <header class="guide-story">
+                <p class="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-spain-yellow">
+                    <span aria-hidden="true" class="h-px w-9 bg-current"/>
+                    {{ destination.pais }}
+                </p>
+                <h1 class="guide-title">{{ destination.nombre }}</h1>
+                <p class="max-w-md text-lg leading-relaxed sm:text-xl">{{ destination.descripcion }}</p>
+                <dl class="my-6 grid grid-cols-2 gap-4 border-y border-white/30 py-4">
+                    <div>
+                        <dt class="guide-label">{{ $t('destinations.idealStay') }}</dt>
+                        <dd class="mt-1 font-bold">{{ destination.estancia }}</dd>
+                    </div>
+                    <div>
+                        <dt class="guide-label">{{ $t('destinations.bestTime') }}</dt>
+                        <dd class="mt-1 font-bold">{{ destination.mejorEpoca }}</dd>
+                    </div>
+                </dl>
+                <a href="#itinerary" class="inline-flex min-h-12 items-center gap-3 self-start bg-spain-yellow px-5 font-semibold text-spain-ink hover:bg-spain-paper">
+                    {{ $t('guide.plan') }} <Icon name="mdi:arrow-down" class="size-5"/>
+                </a>
+            </header>
+            <figure class="guide-figure">
+                <OptimizedImage
+                    :src="baseURL + destination.imagen"
+                    :alt="destination.alt"
+                    :style="{objectPosition: destination.posicionImagen}"
+                    width="960"
+                    height="720"
+                    fetchpriority="high"
+                    class="absolute inset-0 size-full object-cover"
+                />
+                <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 via-black/60 to-transparent px-5 pb-4 pt-10 text-sm text-white">
+                    {{ $t('common.photoBy') }}
+                    <a :href="destination.creditoAutorUrl" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">{{ destination.autor }}</a>
+                    {{ $t('common.on') }}
+                    <a :href="destination.creditoUnsplashUrl" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">Unsplash</a>
+                </figcaption>
+            </figure>
         </div>
+
+        <section class="my-12 grid gap-6 border-t border-spain-sand pt-7 lg:my-16 lg:grid-cols-[1fr_2fr] lg:gap-12">
+            <h2 class="max-w-sm text-4xl font-bold leading-tight text-spain-wine sm:text-5xl">{{ $t('guide.startingPoints') }}</h2>
+            <ol>
+                <li v-for="(plan, index) in destination.planes" :key="plan" class="grid grid-cols-[3rem_1fr] items-baseline gap-3 border-b border-spain-sand py-4 first:pt-0">
+                    <span aria-hidden="true" class="font-display text-3xl italic text-spain-red">{{ String(index + 1).padStart(2, '0') }}</span>
+                    <p class="text-lg leading-relaxed">{{ plan }}</p>
+                </li>
+            </ol>
+        </section>
+
+        <TripPlanner id="itinerary" class="scroll-mt-24" :destination="destination"/>
     </article>
 </template>
 
@@ -128,5 +109,35 @@ useJsonLd([
 </script>
 
 <style scoped>
-/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 · genre: editorial travel notebook · macrostructure: destination route document · design-system: design.md · designed-as-app */
+.guide-cover {
+    display: grid;
+    margin-top: 1rem;
+    background: var(--color-spain-wine);
+}
+.guide-story {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: clamp(1.5rem, 4vw, 4rem);
+    color: var(--color-spain-paper);
+}
+.guide-title {
+    margin: 1rem 0;
+    font-size: clamp(3.4rem, 6.8vw, 6.5rem);
+    font-weight: 700;
+    line-height: .98;
+    letter-spacing: -.055em;
+}
+.guide-label {
+    color: var(--color-spain-yellow);
+    font: 500 .72rem/1.5 var(--font-utility);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+.guide-figure { position: relative; min-height: clamp(18rem, 56vw, 28rem); }
+@media (min-width: 56rem) {
+    .guide-cover { grid-template-columns: 1fr 1.05fr; }
+    .guide-figure { min-height: clamp(27rem, 35vw, 34rem); }
+}
 </style>

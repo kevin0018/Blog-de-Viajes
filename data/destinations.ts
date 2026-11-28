@@ -7,7 +7,7 @@ export const destinations: readonly Destination[] = [
         pais: "Francia",
         imagen: "assets/images/paris.webp",
         alt: "Torre Eiffel sobre el paisaje de París",
-        posicionImagen: "center 46%",
+        posicionImagen: "center 76%",
         descripcion: "Paseos junto al Sena, pequeñas galerías y cafés con vistas a la ciudad.",
         autor: "Anthony DELANOIX",
         destacado: true,
