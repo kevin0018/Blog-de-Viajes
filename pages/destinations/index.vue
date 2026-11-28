@@ -37,16 +37,16 @@
 
         <div
             v-if="destinos.length"
-            class="mx-auto grid max-w-[90rem] grid-cols-1 gap-4 md:auto-rows-[14rem] md:grid-cols-2 md:grid-flow-dense lg:auto-rows-[8.5rem] lg:grid-cols-6"
+            class="destination-grid mx-auto grid max-w-[90rem] gap-4"
         >
             <button
-                v-for="destino in destinos"
-                :key="destino.nombre"
+                v-for="(destino, index) in destinos"
+                :key="destino.id"
                 type="button"
-                :class="destino.layout"
+                :data-shape="cardShape(index, destinos.length)"
                 :aria-label="$t('destinations.quickGuide', {name: destino.nombre})"
                 aria-haspopup="dialog"
-                class="destination-card group relative min-h-[18rem] overflow-hidden bg-spain-ink text-left transition-transform duration-300 active:scale-[0.99] md:min-h-0"
+                class="destination-card group relative isolate flex min-w-0 flex-col gap-6 overflow-hidden bg-spain-ink text-left transition-transform duration-300 active:scale-[0.99]"
                 @click="openDestination(destino)"
             >
                 <OptimizedImage
@@ -59,20 +59,17 @@
                     decoding="async"
                     class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-spain-ink via-spain-ink/25 to-transparent"/>
+                <div class="absolute inset-0 -z-1 bg-gradient-to-t from-spain-ink via-spain-ink/25 to-transparent"/>
 
-                <div class="absolute inset-x-4 top-4 flex flex-wrap items-start justify-between gap-2">
+                <div class="mx-4 mt-4 flex flex-wrap items-start justify-between gap-2">
                     <span class="bg-spain-yellow px-3 py-1 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-spain-ink shadow">
                         {{ destino.pais }}
                     </span>
                     <span class="bg-spain-ink/80 px-2 py-1 text-xs text-white">{{ $t('common.photoBy') }} {{ destino.autor }}</span>
                 </div>
 
-                <div class="absolute inset-x-0 bottom-0 p-6 text-white sm:p-7">
-                    <h2
-                        class="text-3xl font-bold leading-none sm:text-4xl"
-                        :class="destino.destacado ? 'lg:text-5xl' : 'lg:text-4xl'"
-                    >
+                <div class="mt-auto px-6 pb-6 text-white sm:px-7 sm:pb-7">
+                    <h2 class="text-3xl font-bold leading-none sm:text-4xl">
                         {{ destino.nombre }}
                     </h2>
                     <p class="mt-3 max-w-xl text-sm leading-6 text-white/80">
@@ -225,6 +222,26 @@ const {destinations} = useTravelContent();
 const destinationDialog = ref<HTMLDialogElement | null>(null);
 const activeDestination = ref<Destination | null>(null);
 
+// Each six-card spread fills a rectangle on the desktop grid.
+const cardSpreads = [
+    ["portrait", "standard", "portrait", "feature", "portrait", "standard"],
+    ["landscape", "portrait", "standard", "standard", "portrait", "feature"],
+] as const;
+
+function cardShape(index: number, count: number) {
+    const spreadSize = cardSpreads[0].length;
+    const slot = index % spreadSize;
+    const remaining = count - index + slot;
+    if (remaining < spreadSize) {
+        // Fill partial spreads in reading order, including single-result filters.
+        if (remaining % 3 === 1 && slot === 0) return "full";
+        if (remaining % 3 === 2 && slot === 0) return "landscape";
+        return "standard";
+    }
+    const spread = Math.floor(index / spreadSize) % cardSpreads.length;
+    return cardSpreads[spread]![slot];
+}
+
 const openDestination = async (destination: Destination) => {
     activeDestination.value = destination;
     await nextTick();
@@ -348,8 +365,31 @@ onUnmounted(() => {
     backdrop-filter: blur(5px);
 }
 
-.destination-card:nth-child(3n + 1) {
-    min-height: 25rem;
+.destination-card { min-height: 19rem; }
+.destination-card :deep(picture) { display: block; position: absolute; inset: 0; z-index: -2; }
+.destination-card:nth-child(3n + 1) { min-height: 24rem; }
+
+@media (min-width: 48rem) {
+    .destination-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: minmax(17rem, auto);
+        grid-auto-flow: dense;
+    }
+    .destination-card:nth-child(n) { min-height: 0; }
+}
+
+@media (48rem <= width < 64rem) {
+    .destination-card:nth-child(3n + 1):nth-last-child(n + 3) { grid-row: span 2; }
+    .destination-card:nth-child(3n + 1):last-child { grid-column: span 2; }
+}
+
+@media (min-width: 64rem) {
+    .destination-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .destination-card[data-shape="portrait"], .destination-card[data-shape="feature"] { grid-row: span 2; }
+    .destination-card[data-shape="landscape"], .destination-card[data-shape="feature"] { grid-column: span 2; }
+    .destination-card[data-shape="full"] { grid-column: 1 / -1; }
+    .destination-card[data-shape="portrait"] h2,
+    .destination-card[data-shape="feature"] h2 { font-size: 3rem; }
 }
 
 .no-scrollbar {
@@ -360,9 +400,4 @@ onUnmounted(() => {
     display: none;
 }
 
-@media (min-width: 48rem) {
-    .destination-card:nth-child(3n + 1) {
-        min-height: 0;
-    }
-}
 </style>

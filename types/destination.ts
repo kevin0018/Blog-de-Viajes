@@ -13,8 +13,6 @@ export interface Destination {
     posicionImagen: string;
     descripcion: string;
     autor: string;
-    destacado: boolean;
-    layout: string;
     estancia: string;
     idealDays: number;
     mejorEpoca: string;
