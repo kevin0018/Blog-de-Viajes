@@ -4,3 +4,7 @@ allowBuilds:
   '@parcel/watcher': true
   esbuild: true
   unrs-resolver: true
+
+# Keep Nuxt and its tooling on the patched Vite 6 release line.
+overrides:
+  "vite@>=6.0.0 <6.4.6": 6.4.6
