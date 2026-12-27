@@ -139,7 +139,17 @@ Las guías son puntos de partida editoriales, no información en tiempo real sob
 visados, seguridad, precios o accesibilidad. Las fotografías proceden de
 Unsplash y mantienen la atribución de sus autores en la interfaz.
 
-La portada de Barcelona utiliza una copia de 4000 px de la [fotografía de Logan Armstrong](https://unsplash.com/es/fotos/vista-aerea-de-los-edificios-de-la-ciudad-durante-el-dia-hVhfqhDYciU)
-con [licencia de Unsplash](https://unsplash.com/license). El original se guarda en
-`assets/images`, fuera del sitio estático. Ejecuta `pnpm images:optimize barcelona-cover`
-para regenerar sus archivos AVIF y WebP. El catálogo conserva la versión pequeña.
+La portada, las tarjetas, las guías rápidas y las fichas comparten archivos
+AVIF y WebP adaptados a cada pantalla. El [catálogo](./data/destinations.ts)
+enlaza a la foto original y a su autor en cada ciudad. En portada aparecen
+[Lisboa de Aayush Gupta](https://unsplash.com/photos/yellow-tram-in-historic-lisbon-street-ljhCEaHYWJ8),
+[Barcelona de Logan Armstrong](https://unsplash.com/es/fotos/vista-aerea-de-los-edificios-de-la-ciudad-durante-el-dia-hVhfqhDYciU),
+[Estambul de Vitor Vilas Boas](https://unsplash.com/photos/galata-tower-in-istanbul-street-kxJXRI5i-vU)
+y [Sídney de Photoholgic](https://unsplash.com/photos/sydney-opera-house-australia-xmW_c5chJys).
+Todas están disponibles con [licencia de Unsplash](https://unsplash.com/license).
+
+Los JPG fuente se guardan en `assets/images`, fuera del sitio estático.
+Registra la altura original y los anchos en orden ascendente en el
+[manifiesto de imágenes](./data/destination-photos.json). El último ancho
+debe coincidir con el original. Ejecuta `pnpm images:optimize sydney-cover`
+para regenerar una ciudad. Se mantienen las URL de las imágenes para redes sociales.

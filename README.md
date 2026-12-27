@@ -137,7 +137,16 @@ The guides are editorial starting points, not live advice about visas, safety,
 prices, or accessibility. Travel photography comes from Unsplash and retains
 author attribution in the interface.
 
-The Barcelona cover uses a 4000 px copy of [Logan Armstrong’s photograph](https://unsplash.com/es/fotos/vista-aerea-de-los-edificios-de-la-ciudad-durante-el-dia-hVhfqhDYciU)
-under the [Unsplash License](https://unsplash.com/license). Its source lives in
-`assets/images` outside the static output. Run `pnpm images:optimize barcelona-cover`
-to rebuild just its AVIF and WebP files. The catalogue keeps the smaller original.
+The cover, destination cards, quick guides and city pages share responsive AVIF
+and WebP files. The [catalogue](./data/destinations.ts) links to the original
+photo and photographer for each city. The cover features
+[Lisbon by Aayush Gupta](https://unsplash.com/photos/yellow-tram-in-historic-lisbon-street-ljhCEaHYWJ8),
+[Barcelona by Logan Armstrong](https://unsplash.com/es/fotos/vista-aerea-de-los-edificios-de-la-ciudad-durante-el-dia-hVhfqhDYciU),
+[Istanbul by Vitor Vilas Boas](https://unsplash.com/photos/galata-tower-in-istanbul-street-kxJXRI5i-vU)
+and [Sydney by Photoholgic](https://unsplash.com/photos/sydney-opera-house-australia-xmW_c5chJys).
+All are available under the [Unsplash License](https://unsplash.com/license).
+
+Keep the source JPGs in `assets/images` outside the static output. Record the
+source height and ascending widths in [the image manifest](./data/destination-photos.json).
+The last width must match the source. Run `pnpm images:optimize sydney-cover`
+to rebuild a single city. Existing social image URLs stay available.
