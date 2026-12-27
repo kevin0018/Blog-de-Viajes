@@ -6,4 +6,6 @@ Use the Tailwind theme in tokens.css. Set headlines in Bodoni Moda, body text in
 
 The journal pairs a postmark with a photographic index. Keep the lead story prominent and the city and planning filters visible. Give articles a narrow reading column, an index of sections and a direct path to the relevant city guide. Keep linked photo credits visible at every size.
 
-The destination catalogue retains its bento grid. Keep the planner in its dark workspace with ordered stops. On narrow screens retain the accessible navigation sheet and respect reduced motion for both transitions and scrolling.
+Open each bento photograph as a quick guide with the country, city and credit on the image. Keep the two links to the full guide and itinerary together. On the full page the photograph sits beside the introduction, with a postmark at its edge. Order the stops along a dotted line on paper beside the dark planning controls. Only link to journal stories about that city.
+
+Keep both language codes visible in the masthead and underline the current language. Retain the navigation sheet on narrow screens and respect reduced motion for transitions and scrolling. In the About section, keep the walker on the ridge clear of the text and button.

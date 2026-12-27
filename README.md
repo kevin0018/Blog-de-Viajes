@@ -15,7 +15,7 @@ into a practical, persistent, and shareable itinerary.
 ## Highlights
 
 - Filter 18 destinations by trip length, season, budget, and travel style.
-- Open a typed city guide with editorial context and suggested starting points.
+- Preview a city, read its guide or go straight to the itinerary.
 - Build a 1, 3, or 5-day itinerary by adding, removing, and reordering stops.
 - Restore a trip from versioned local storage or share its exact state through
   the URL—without requiring an account or backend.
@@ -113,7 +113,7 @@ http://localhost:3000/Blog-de-Viajes/
 pnpm lint             # ESLint
 pnpm typecheck        # Nuxt and Vue type checking
 pnpm test             # Six unit and component tests
-pnpm test:e2e         # Twelve Chromium end-to-end checks
+pnpm test:e2e         # Chromium end-to-end checks
 pnpm images:optimize  # Regenerate AVIF and WebP assets from source JPGs
 pnpm generate         # Generate the complete static site
 ```
