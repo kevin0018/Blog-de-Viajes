@@ -115,12 +115,20 @@ export const useItinerary = (
         }
     };
 
-    onMounted(() => {
+    const restoreItinerary = () => {
         if (!readSharedState()) {
             readSavedState();
         }
         ready.value = true;
-    });
+    };
+
+    // On static entry Nuxt restores the visitor's query after mounting the page.
+    const nuxtApp = useNuxtApp();
+    if (nuxtApp.isHydrating) {
+        onScopeDispose(nuxtApp.hooks.hookOnce("app:suspense:resolve", restoreItinerary));
+    } else {
+        onMounted(restoreItinerary);
+    }
 
     watch([days, selectedStopIds], () => {
         if (!ready.value) return;
