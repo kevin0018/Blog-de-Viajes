@@ -4,29 +4,48 @@
 
 [![Despliegue en GitHub Pages](https://github.com/kevin0018/Blog-de-Viajes/actions/workflows/deploy.yml/badge.svg)](https://github.com/kevin0018/Blog-de-Viajes/actions/workflows/deploy.yml)
 
-Una experiencia editorial para descubrir ciudades y convertir la inspiración
-en un itinerario práctico, persistente y compartible.
+Recorre los senderos de Kioto entre torii, cruza el puerto de Sídney en
+ferri o prepara una escapada a Roma. Este cuaderno bilingüe combina crónicas
+y guías de ciudad con un planificador para guardar y compartir tu propia ruta.
 
-[Ver demo](https://kevin0018.github.io/Blog-de-Viajes/) ·
-[Explorar destinos](https://kevin0018.github.io/Blog-de-Viajes/destinations)
+[Abrir Blog de Viajes](https://kevin0018.github.io/Blog-de-Viajes/) ·
+[Explorar destinos](https://kevin0018.github.io/Blog-de-Viajes/destinations/) ·
+[Leer el cuaderno](https://kevin0018.github.io/Blog-de-Viajes/blog/)
 
-[![Vista previa de Blog de Viajes](./docs/blog-de-viajes-preview-es.jpg)](https://kevin0018.github.io/Blog-de-Viajes/)
+![Portada con el tranvía amarillo de Lisboa y los accesos al catálogo y al cuaderno](./docs/blog-de-viajes-preview-es.jpg)
 
-## Funcionalidades destacadas
+## Planear una escapada
 
-- Filtra destinos por duración, época, presupuesto y estilo de viaje.
-- Consulta la guía rápida de una ciudad, abre la guía completa o ve directamente al itinerario.
-- Construye un itinerario de 1, 3 o 5 días añadiendo, eliminando y reordenando
-  paradas.
-- Recupera el viaje desde almacenamiento local versionado o comparte su estado
-  exacto mediante la URL, sin cuentas ni backend.
-- Filtra crónicas y consejos, salta a una sección o abre la guía desde el artículo.
-- Recorre una interfaz personalizada y responsive con foco visible, reducción
-  de movimiento, navegación sticky y estados vacíos diseñados.
+1. **Elige una ciudad.** Cambia de portada con las flechas o filtra el
+   catálogo por duración, época, presupuesto y estilo de viaje.
+2. **Consulta la guía.** Abre una postal para ver cuándo ir y por dónde
+   empezar. Puedes seguir leyendo la ficha completa o ir al planificador.
+3. **Prepara tu ruta.** Elige 1, 3 o 5 días. Añade, quita y reordena paradas.
+   Copia el enlace para abrir la misma ruta en otro dispositivo. El navegador
+   también guarda el último itinerario de cada ciudad.
 
-El proyecto trata un blog de viajes pequeño como un producto, no como una
-colección de páginas estáticas. El contenido, las rutas, los metadatos, el
-sitemap y las funciones interactivas parten de fuentes tipadas compartidas.
+Prueba [una ruta de cinco días por Londres](https://kevin0018.github.io/Blog-de-Viajes/destinations/london/?dias=5&paradas=westminster,borough-market,south-kensington,notting-hill,greenwich#itinerary).
+Al cambiar a inglés se conserva el orden de las paradas. El selector de idioma
+también mantiene los filtros de destinos y la sección de la crónica que estás leyendo.
+
+## Capturas
+
+Selecciona una imagen para verla a tamaño completo. Las capturas muestran
+el sitio estático en Chromium.
+
+| Filtros de destinos | Guía de Roma | Sobre mí |
+| --- | --- | --- |
+| [![Postales de ciudades bajo los cuatro filtros](./docs/destinations-preview-es.jpg)](./docs/destinations-preview-es.jpg) | [![El Coliseo y el acceso al planificador de Roma](./docs/rome-preview-es.jpg)](./docs/rome-preview-es.jpg) | [![Presentación y enlace al paseo por Kioto](./docs/about-preview-es.jpg)](./docs/about-preview-es.jpg) |
+
+| Cuaderno en móvil | Itinerario de Londres | Contacto |
+| --- | --- | --- |
+| [![Crónicas y consejos con Kioto como lectura destacada](./docs/journal-mobile-es.jpg)](./docs/journal-mobile-es.jpg) | [![Cinco días en Londres con paradas editables](./docs/itinerary-mobile-es.jpg)](./docs/itinerary-mobile-es.jpg) | [![Postal con enlaces a GitHub sobre el puerto de Copenhague](./docs/contact-mobile-es.jpg)](./docs/contact-mobile-es.jpg) |
+
+El [paseo por Kioto](https://kevin0018.github.io/Blog-de-Viajes/blog/kyoto-beyond-the-torii/)
+incluye un índice por secciones y un enlace a la ficha de la ciudad.
+[Sobre mí](https://kevin0018.github.io/Blog-de-Viajes/about/) presenta el cuaderno.
+Desde [Contacto](https://kevin0018.github.io/Blog-de-Viajes/contact/) puedes visitar
+el perfil del autor en GitHub o proponer un destino.
 
 ## Arquitectura
 
@@ -44,16 +63,15 @@ flowchart LR
 ```
 
 La aplicación desplegada es completamente estática. El navegador conserva el
-itinerario y los parámetros de consulta permiten reproducir la duración y el
-orden de paradas en otro dispositivo. Ningún dato personal se envía a un
-servidor de la aplicación.
+itinerario y los parámetros `dias` y `paradas` del enlace indican la duración
+y el orden de las paradas. No hace falta crear una cuenta.
 
 ### Decisiones que merece la pena revisar
 
 - Las mismas fuentes tipadas alimentan listados, detalles, filtros, metadatos y
   sitemap sin duplicar contenido.
 - Al abrir un itinerario compartido, la URL tiene prioridad sobre la
-  persistencia local; las ediciones posteriores sincronizan ambos estados.
+  persistencia local. Las ediciones posteriores actualizan ambos estados.
 - Las utilidades puras del itinerario están separadas del ciclo de vida de Vue
   y de las APIs del navegador.
 - El pipeline de imágenes genera AVIF responsive con fallback WebP y conserva
@@ -91,23 +109,16 @@ Blog-de-Viajes/
 
 ## Desarrollo local
 
-Requisitos:
-
-- Node.js 22 o superior
-- pnpm 11
-
-Instala las dependencias y arranca Nuxt:
+Usa Node.js 22 y la versión de pnpm indicada en [package.json](./package.json).
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-El proyecto utiliza la misma ruta base que GitHub Pages:
-
-```text
-http://localhost:3000/Blog-de-Viajes/
-```
+Abre el [sitio local](http://localhost:3000/Blog-de-Viajes/). Utiliza la
+misma ruta base que GitHub Pages. Antes de ejecutar las pruebas E2E por
+primera vez, instala Chromium con `pnpm exec playwright install chromium`.
 
 ## Comandos
 

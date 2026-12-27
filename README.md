@@ -1,31 +1,50 @@
-# Blog de Viajes
+# Travel Journal · Blog de Viajes
 
 [Versión en español](./README.es.md)
 
 [![Deploy to GitHub Pages](https://github.com/kevin0018/Blog-de-Viajes/actions/workflows/deploy.yml/badge.svg)](https://github.com/kevin0018/Blog-de-Viajes/actions/workflows/deploy.yml)
 
-An editorial travel experience for discovering cities and turning inspiration
-into a practical, persistent, and shareable itinerary.
+Follow the paths around Kyoto’s shrines, take the ferry across Sydney Harbour
+or plan a few days in Rome. This bilingual journal pairs city walks with a
+trip planner that lets you save and share your own route.
 
-[Live demo](https://kevin0018.github.io/Blog-de-Viajes/) ·
-[Destination explorer](https://kevin0018.github.io/Blog-de-Viajes/destinations)
+[Open Travel Journal](https://kevin0018.github.io/Blog-de-Viajes/en/) ·
+[Explore destinations](https://kevin0018.github.io/Blog-de-Viajes/en/destinations/) ·
+[Read the journal](https://kevin0018.github.io/Blog-de-Viajes/en/blog/)
 
-[![Blog de Viajes interface preview](./docs/blog-de-viajes-preview.jpg)](https://kevin0018.github.io/Blog-de-Viajes/)
+![Lisbon’s yellow tram on the cover, with links to the catalogue and journal](./docs/blog-de-viajes-preview.jpg)
 
-## Highlights
+## Plan a trip
 
-- Filter destinations by trip length, season, budget, and travel style.
-- Preview a city, read its guide or go straight to the itinerary.
-- Build a 1, 3, or 5-day itinerary by adding, removing, and reordering stops.
-- Restore a trip from versioned local storage or share its exact state through
-  the URL—without requiring an account or backend.
-- Browse city stories and practical notes, jump to a section, or open a guide from a story.
-- Navigate a responsive custom interface with visible focus, reduced-motion
-  support, sticky navigation, and purpose-built empty states.
+1. **Find a city.** Use the cover arrows to change the featured city or filter
+   the catalogue by stay length, season, budget and travel style.
+2. **Read the guide.** Open a postcard for a quick look at when to go and
+   where to start. Continue to the full guide or go straight to the planner.
+3. **Make the route yours.** Choose 1, 3 or 5 days. Add, remove and reorder
+   stops, then copy the link. It opens the same route on another device.
+   The browser also saves your last itinerary for each city.
 
-The project treats a small travel blog as a product rather than a collection of
-static pages. Content, route generation, metadata, sitemap entries, and
-interactive features all derive from shared typed sources.
+Try [a five-day London itinerary](https://kevin0018.github.io/Blog-de-Viajes/en/destinations/london/?dias=5&paradas=westminster,borough-market,south-kensington,notting-hill,greenwich#itinerary).
+Switch to Spanish and the stops stay in order. The language switch also
+keeps your destination filters and place within a story.
+
+## Screenshots
+
+Select a screenshot to view it at full size. These captures come from the
+generated site in Chromium.
+
+| Destination filters | Rome city guide | About the journal |
+| --- | --- | --- |
+| [![City postcards below the four filters](./docs/destinations-preview.jpg)](./docs/destinations-preview.jpg) | [![Rome, the Colosseum and a link to build an itinerary](./docs/rome-preview.jpg)](./docs/rome-preview.jpg) | [![Introduction with a link to the Kyoto walk](./docs/about-preview.jpg)](./docs/about-preview.jpg) |
+
+| Journal on mobile | London itinerary | Contact |
+| --- | --- | --- |
+| [![City stories and planning notes, featuring Kyoto](./docs/journal-mobile.jpg)](./docs/journal-mobile.jpg) | [![Five days in London with editable stops](./docs/itinerary-mobile.jpg)](./docs/itinerary-mobile.jpg) | [![Contact card with GitHub links over Copenhagen harbour](./docs/contact-mobile.jpg)](./docs/contact-mobile.jpg) |
+
+The [Kyoto walk](https://kevin0018.github.io/Blog-de-Viajes/en/blog/kyoto-beyond-the-torii/)
+has a section index and a link to the city guide. [About](https://kevin0018.github.io/Blog-de-Viajes/en/about/)
+introduces the journal. [Contact](https://kevin0018.github.io/Blog-de-Viajes/en/contact/)
+links to the author’s GitHub profile and the form for suggesting a destination.
 
 ## Architecture
 
@@ -43,15 +62,15 @@ flowchart LR
 ```
 
 The deployed application is fully static. The browser owns itinerary state,
-while query parameters make a selected duration and stop order reproducible on
-another device. No personal data is sent to an application server.
+while the `dias` and `paradas` query parameters carry the duration and ordered
+stop IDs in shared links. No account is required.
 
 ### Decisions worth reviewing
 
 - Shared typed sources drive listings, detail pages, filters, metadata, and the
   generated sitemap without duplicating content.
 - URL state takes precedence over local persistence when a shared itinerary is
-  opened; later edits synchronize both representations.
+  opened. Later edits update both the URL and local storage.
 - Pure itinerary utilities are kept separate from Vue lifecycle and browser
   storage concerns.
 - The image pipeline generates responsive AVIF assets with WebP fallbacks while
@@ -89,23 +108,16 @@ Blog-de-Viajes/
 
 ## Local development
 
-Requirements:
-
-- Node.js 22 or newer
-- pnpm 11
-
-Install dependencies and start Nuxt:
+Use Node.js 22 and the pnpm version pinned in [package.json](./package.json).
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-The project uses the same base path as GitHub Pages:
-
-```text
-http://localhost:3000/Blog-de-Viajes/
-```
+Open [the local site](http://localhost:3000/Blog-de-Viajes/). It uses the
+same base path as GitHub Pages. Before the first end-to-end run, install
+Chromium with `pnpm exec playwright install chromium`.
 
 ## Commands
 
