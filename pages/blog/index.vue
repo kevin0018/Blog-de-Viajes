@@ -21,7 +21,7 @@
                 {{ $t(`blog.${filter}`) }}
             </button>
             <span aria-live="polite" class="sr-only ml-auto py-3 sm:not-sr-only sm:ml-auto font-mono text-xs uppercase tracking-widest">
-                {{ posts.length }} {{ $t('blog.reads') }}
+                {{ $t('blog.reads', posts.length) }}
             </span>
         </div>
 

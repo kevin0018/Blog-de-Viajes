@@ -14,7 +14,7 @@
                     {{ $t('hero.title1') }}
                     <em class="block text-spain-yellow">{{ $t('hero.title2') }}</em>
                 </h1>
-                <p class="max-w-[25rem] text-pretty leading-relaxed sm:text-lg">{{ $t('hero.copy') }}</p>
+                <p class="max-w-[25rem] text-pretty leading-relaxed sm:text-lg">{{ $t('hero.copy', {durations: durationChoices}) }}</p>
                 <div class="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm sm:gap-x-6 sm:text-base">
                     <NuxtLink :to="localePath('/destinations')" class="inline-flex items-center gap-2 rounded-full sm:gap-4 bg-spain-yellow px-4 py-3.5 sm:px-6 font-bold text-spain-ink transition-colors hover:bg-spain-paper">
                         {{ $t('hero.route') }} <Icon name="mdi:arrow-right" class="size-5"/>
@@ -38,7 +38,7 @@
                     <div aria-hidden="true" class="ml-4 hidden items-center gap-4 font-mono text-xs sm:flex">
                         {{ String(index + 1).padStart(2, '0') }}
                         <div class="flex gap-1">
-                            <span v-for="(id, i) in covers" :key="id" class="h-0.5 w-7" :class="i === index ? 'bg-spain-yellow' : 'bg-white/35'"/>
+                            <span v-for="(cover, i) in covers" :key="cover.id" class="h-0.5 w-7" :class="i === index ? 'bg-spain-yellow' : 'bg-white/35'"/>
                         </div>
                         {{ String(covers.length).padStart(2, '0') }}
                     </div>
@@ -58,10 +58,9 @@
 <script setup lang="ts">
 const { app: { baseURL } } = useRuntimeConfig();
 const localePath = useLocalePath();
-const { destinations, findDestination } = useTravelContent();
-const covers = ["lisbon", "barcelona", "istanbul", "sydney"];
+const { destinations, durationChoices, coverDestinations: covers } = useTravelContent();
 const index = ref(0);
-const city = computed(() => findDestination(covers[index.value]!));
+const city = computed(() => covers.value[index.value]);
 </script>
 
 <style scoped>

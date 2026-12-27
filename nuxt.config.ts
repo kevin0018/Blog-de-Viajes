@@ -1,11 +1,8 @@
 import tailwindcss from '@tailwindcss/vite';
 import { destinations } from './data/destinations';
 import { articles } from './data/articles';
+import { localizedPagePaths } from './utils/site';
 
-const destinationRoutes = destinations.map(({ id }) => `/destinations/${id}`);
-const articleRoutes = articles.map(({ slug }) => `/blog/${slug}`);
-const staticRoutes = ['/blog', '/about', '/destinations', '/contact'];
-const localizedRoutes = [...staticRoutes, ...destinationRoutes, ...articleRoutes];
 const deploymentBase = '/Blog-de-Viajes';
 
 const legacyRoutes: Record<string, string> = {
@@ -54,8 +51,7 @@ export default defineNuxtConfig({
     generate: {
         routes: [
             '/sitemap.xml',
-            ...localizedRoutes,
-            ...localizedRoutes.map((route) => `/en${route}`),
+            ...localizedPagePaths(destinations, articles),
             ...Object.keys(legacyRedirects),
         ],
     },

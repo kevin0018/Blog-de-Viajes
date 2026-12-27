@@ -1,15 +1,16 @@
 import { expect, test } from "@playwright/test";
+import { articles, planningArticles } from "../../data/articles";
 
 test("filters the journal and opens a city guide from a story", async ({ page }) => {
     await page.goto("blog");
     const posts = page.getByRole("main").getByRole("article");
-    await expect(posts).toHaveCount(8);
+    await expect(posts).toHaveCount(articles.length);
     await page.getByRole("button", { name: "Antes de salir" }).click();
-    await expect(posts).toHaveCount(3);
+    await expect(posts).toHaveCount(planningArticles.length);
     await expect(posts.getByRole("link", { name: "Kioto al otro lado de los torii" })).toHaveCount(0);
 
     await page.getByRole("button", { name: "Crónicas" }).click();
-    await expect(posts).toHaveCount(5);
+    await expect(posts).toHaveCount(articles.length - planningArticles.length);
     await posts.getByRole("link", { name: "Kioto al otro lado de los torii" }).click();
     await expect(page).toHaveURL(/\/blog\/kyoto-beyond-the-torii$/);
     await page.getByRole("navigation", { name: "En esta lectura" }).getByRole("link").nth(1).press("Enter");

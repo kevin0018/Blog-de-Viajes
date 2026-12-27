@@ -1,5 +1,7 @@
 import type { ItineraryStop, SavedItinerary, TripDuration } from "~/types/itinerary";
 import {
+    DEFAULT_DURATION,
+    MAX_STOPS,
     isTripDuration,
     normalizeStopIds,
     parseSavedItinerary,
@@ -15,8 +17,8 @@ export const useItinerary = (
 ) => {
     const route = useRoute();
     const router = useRouter();
-    const days = ref<TripDuration>(3);
-    const selectedStopIds = ref<string[]>(availableStops.slice(0, 3).map(({ id }) => id));
+    const days = ref<TripDuration>(DEFAULT_DURATION);
+    const selectedStopIds = ref<string[]>(availableStops.slice(0, DEFAULT_DURATION).map(({ id }) => id));
     const ready = ref(false);
     const shareStatus = ref<"idle" | "copied" | "error">("idle");
 
@@ -78,7 +80,7 @@ export const useItinerary = (
 
     const addStop = (id: string) => {
         if (availableIds.has(id) && !selectedStopIds.value.includes(id)) {
-            selectedStopIds.value = [...selectedStopIds.value, id].slice(0, 5);
+            selectedStopIds.value = [...selectedStopIds.value, id].slice(0, MAX_STOPS);
         }
     };
 
@@ -91,8 +93,8 @@ export const useItinerary = (
     };
 
     const resetItinerary = () => {
-        days.value = 3;
-        selectedStopIds.value = availableStops.slice(0, 3).map(({ id }) => id);
+        days.value = DEFAULT_DURATION;
+        selectedStopIds.value = availableStops.slice(0, DEFAULT_DURATION).map(({ id }) => id);
     };
 
     const shareItinerary = async () => {

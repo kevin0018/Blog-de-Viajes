@@ -1,4 +1,5 @@
-export type TripDuration = 1 | 3 | 5;
+export const TRIP_DURATIONS = [1, 3, 5] as const;
+export type TripDuration = typeof TRIP_DURATIONS[number];
 
 export interface ItineraryStop {
     id: string;

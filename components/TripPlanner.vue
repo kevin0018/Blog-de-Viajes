@@ -14,7 +14,7 @@
                 </legend>
                 <div class="mt-3 flex flex-wrap gap-2">
                     <button
-                        v-for="duration in durations"
+                        v-for="duration in VALID_DURATIONS"
                         :key="duration"
                         type="button"
                         :aria-pressed="days === duration"
@@ -133,10 +133,9 @@
 
 <script setup lang="ts">
 import type { Destination } from "~/types/destination";
-import type { TripDuration } from "~/types/itinerary";
+import {VALID_DURATIONS} from "~/utils/itinerary";
 
 const props = defineProps<{ destination: Destination }>();
-const durations: readonly TripDuration[] = [1, 3, 5];
 
 const {
     days,

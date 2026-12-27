@@ -11,7 +11,7 @@
                     {{ $t('about.lead') }}
                 </p>
                 <p class="mt-4 max-w-lg text-pretty leading-relaxed text-spain-ink/80 lg:text-lg">
-                    {{ $t('about.ctaCopy', {count: destinations.length}) }}
+                    {{ $t('about.ctaCopy', {count: destinations.length, durations: durationChoices}) }}
                 </p>
                 <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm min-[360px]:text-base lg:gap-x-7">
                     <NuxtLink :to="localePath('/destinations')" class="inline-flex items-center gap-3 rounded-full bg-spain-red px-5 py-3.5 font-bold text-white hover:bg-spain-wine focus-visible:outline-spain-wine">
@@ -51,7 +51,7 @@ import { toSiteUrl } from "~/utils/site";
 const localePath = useLocalePath();
 const {t} = useI18n();
 const {app: {baseURL}} = useRuntimeConfig();
-const {destinations, findArticle} = useTravelContent();
+const {destinations, durationChoices, findArticle} = useTravelContent();
 const walk = computed(() => findArticle("kyoto-beyond-the-torii"));
 
 const title = computed(() => `${t("nav.about")} · ${t("brand")}`);

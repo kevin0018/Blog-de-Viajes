@@ -1,14 +1,8 @@
 import { articles } from "../../data/articles";
 import { destinations } from "../../data/destinations";
-import { toSiteUrl } from "../../utils/site";
+import { localizedPagePaths, toSiteUrl } from "../../utils/site";
 
-const staticRoutes = ["", "blog", "destinations", "about", "contact"];
-const routes = [
-    ...staticRoutes,
-    ...articles.map(({ slug }) => `blog/${slug}`),
-    ...destinations.map(({ id }) => `destinations/${id}`),
-];
-const localizedRoutes = [...routes, ...routes.map((route) => `en/${route}`.replace(/\/$/, ""))];
+const localizedRoutes = localizedPagePaths(destinations, articles);
 
 export default defineEventHandler((event) => {
     setHeader(event, "content-type", "application/xml; charset=UTF-8");

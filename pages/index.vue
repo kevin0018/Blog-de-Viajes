@@ -3,7 +3,7 @@
         <section id="destinos-home" class="mx-auto max-w-[90rem] scroll-mt-24 px-[clamp(1.25rem,5vw,5rem)] py-12 lg:py-16">
             <div class="mb-7 flex flex-wrap items-end justify-between gap-5">
                 <div>
-                    <h2 class="section-title text-4xl font-bold leading-tight tracking-tight sm:text-5xl">{{ $t('home.destinationsTitle') }}</h2>
+                    <h2 class="section-title text-4xl font-bold leading-tight tracking-tight sm:text-5xl">{{ $t('home.destinationsTitle', homeDestinations.length) }}</h2>
                     <p class="mt-2 text-spain-ink/75">{{ $t('home.destinationsCopy') }}</p>
                 </div>
                 <div class="flex items-center gap-3">
