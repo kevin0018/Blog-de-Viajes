@@ -3,7 +3,10 @@
         <header class="grid items-center gap-8 md:grid-cols-[1fr_1.1fr] lg:gap-[6%]">
             <div>
                 <p class="editorial-label">{{ $t('about.kicker') }}</p>
-                <h1 class="mt-4 text-[clamp(3rem,6vw,5.75rem)] font-bold leading-none tracking-[-.05em]">{{ $t('about.title') }}</h1>
+                <h1 class="mt-4 text-[clamp(2.5rem,5.25vw,5rem)] font-bold leading-none tracking-[-.05em]">
+                    {{ $t('about.title') }}
+                    <em class="mt-2 block text-balance text-[clamp(1.375rem,2.1vw,2rem)] leading-tight tracking-tight text-spain-wine">{{ $t('about.role') }}</em>
+                </h1>
                 <p class="mt-5 max-w-xl text-pretty text-xl leading-snug lg:text-2xl">
                     {{ $t('about.lead') }}
                 </p>
@@ -22,18 +25,7 @@
                 </div>
             </div>
 
-            <figure>
-                <AboutPhoto
-                    :alt="$t('about.imageAlt')" fetchpriority="high"
-                    sizes="(min-width: 90rem) 40rem, (min-width: 48rem) 45vw, 90vw"
-                    class="aspect-[3/2] max-h-[28rem] w-full object-cover object-[50%_62%] md:aspect-[6/5] lg:aspect-[3/2]"
-                />
-                <figcaption class="mt-2 text-right text-xs text-spain-ink/75">
-                    {{ $t('common.photoBy') }}
-                    <a href="https://unsplash.com/es/@urban_vintage" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-spain-red">Urban Vintage</a>
-                    {{ $t('common.on') }} Unsplash
-                </figcaption>
-            </figure>
+            <AboutPhoto/>
         </header>
 
         <section v-if="walk" class="mt-9 grid items-center gap-5 border-t border-spain-sand pt-8 sm:grid-cols-[1fr_auto] lg:mt-12 lg:grid-cols-[auto_1fr_auto] lg:gap-10">

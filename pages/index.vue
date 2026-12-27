@@ -61,44 +61,21 @@
             </div>
         </section>
 
-        <section class="relative flex min-h-[20rem] items-center overflow-hidden px-4 pb-12 pt-14 sm:px-6 md:min-h-[clamp(23rem,44vw,48rem)] md:py-20">
-            <AboutPhoto alt="" loading="lazy" class="absolute inset-0 size-full object-cover object-[35%_66%]"/>
-            <div class="absolute inset-0 bg-spain-ink/65"/>
-            <div
-                class="relative z-10 mx-auto max-w-3xl text-center"
-            >
-                <h2 class="text-4xl font-bold text-white sm:text-5xl">{{ $t('home.aboutTitle') }}</h2>
-                <p class="mx-auto mt-6 max-w-2xl text-base leading-7 text-spain-paper/90 sm:text-lg sm:leading-8">
-                    {{ $t('home.aboutCopy') }}
-                </p>
-                <nuxt-link
-                    :to="localePath('/about')"
-                    class="mt-14 md:mt-8 inline-flex items-center gap-2 rounded-full bg-spain-yellow px-8 py-3 font-semibold text-spain-ink transition-colors hover:bg-spain-paper"
-                >
-                    {{ $t('home.aboutCta') }}
-                    <Icon name="mdi:arrow-right" class="h-5 w-5"/>
-                </nuxt-link>
-            </div>
-
-            <div class="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap text-xs text-white/70">
-                {{ $t('common.photoBy') }}
-                <a
-                    href="https://unsplash.com/es/@urban_vintage?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash"
-                    class="underline hover:text-spain-yellow"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Urban Vintage
-                </a>
-                {{ $t('common.on') }}
-                <a
-                    href="https://unsplash.com/es/fotos/fotografia-de-paisaje-de-montana-golpeada-por-los-rayos-del-sol-78A265wPiO4?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash"
-                    class="underline hover:text-spain-yellow"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Unsplash
-                </a>
+        <section class="mx-auto max-w-[90rem] px-[clamp(1.25rem,5vw,5rem)] pb-8 lg:pb-12">
+            <div class="grid grid-cols-[1fr_39%] items-center gap-x-4 gap-y-2 sm:gap-y-3 border-t border-spain-sand pt-7 sm:grid-cols-[minmax(0,0.7fr)_1fr] sm:gap-x-8 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-x-16 lg:pt-10">
+                <AboutPhoto compact class="col-start-2 row-start-1 row-span-2 sm:col-start-1"/>
+                <h2 class="section-title col-start-1 row-start-1 text-[clamp(1.8rem,8vw,2.25rem)] font-bold leading-tight tracking-tight self-end sm:col-start-2 lg:text-5xl">
+                    {{ $t('home.aboutTitle') }}
+                </h2>
+                <div class="col-start-1 row-start-2 self-start sm:col-start-2">
+                    <p class="max-w-xl text-pretty leading-relaxed text-spain-ink/80 sm:text-lg">
+                        {{ $t('home.aboutCopy') }}
+                    </p>
+                    <NuxtLink :to="localePath('/about')" class="mt-2 inline-flex items-center gap-2 text-sm sm:text-base sm:gap-3 border-b border-spain-red py-3 font-bold text-spain-red hover:text-spain-wine focus-visible:outline-spain-wine">
+                        {{ $t('home.aboutCta') }}
+                        <Icon name="mdi:arrow-right" class="size-5"/>
+                    </NuxtLink>
+                </div>
             </div>
         </section>
 
