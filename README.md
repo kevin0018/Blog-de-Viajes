@@ -19,7 +19,7 @@ into a practical, persistent, and shareable itinerary.
 - Build a 1, 3, or 5-day itinerary by adding, removing, and reordering stops.
 - Restore a trip from versioned local storage or share its exact state through
   the URL—without requiring an account or backend.
-- Read complete travel articles through statically generated dynamic routes.
+- Browse city stories and practical notes, jump to a section, or open a guide from a story.
 - Navigate a responsive custom interface with visible focus, reduced-motion
   support, sticky navigation, and purpose-built empty states.
 
@@ -58,7 +58,7 @@ another device. No personal data is sent to an application server.
   preserving crawler-friendly social images.
 - Router scroll behavior is explicit, preventing a late Nuxt loading hook from
   overriding a visitor's manual scroll.
-- CSS motion is concentrated in the home travel route and disabled through
+- The cover changes only on request. Transitions and scrolling respect
   `prefers-reduced-motion`.
 
 ## Stack
@@ -113,7 +113,7 @@ http://localhost:3000/Blog-de-Viajes/
 pnpm lint             # ESLint
 pnpm typecheck        # Nuxt and Vue type checking
 pnpm test             # Six unit and component tests
-pnpm test:e2e         # Ten Chromium end-to-end checks
+pnpm test:e2e         # Twelve Chromium end-to-end checks
 pnpm images:optimize  # Regenerate AVIF and WebP assets from source JPGs
 pnpm generate         # Generate the complete static site
 ```

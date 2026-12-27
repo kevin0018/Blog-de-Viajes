@@ -20,7 +20,7 @@ en un itinerario práctico, persistente y compartible.
   paradas.
 - Recupera el viaje desde almacenamiento local versionado o comparte su estado
   exacto mediante la URL, sin cuentas ni backend.
-- Lee artículos completos mediante rutas dinámicas generadas estáticamente.
+- Filtra crónicas y consejos, salta a una sección o abre la guía desde el artículo.
 - Recorre una interfaz personalizada y responsive con foco visible, reducción
   de movimiento, navegación sticky y estados vacíos diseñados.
 
@@ -60,8 +60,8 @@ servidor de la aplicación.
   imágenes sociales compatibles con crawlers.
 - El scroll del router es explícito para impedir que un hook tardío de Nuxt
   sobrescriba el desplazamiento manual del visitante.
-- El movimiento CSS se concentra en la ruta del home y se desactiva mediante
-  `prefers-reduced-motion`.
+- La portada cambia al pulsar las flechas. Las transiciones y el desplazamiento
+  respetan `prefers-reduced-motion`.
 
 ## Tecnologías
 
@@ -115,7 +115,7 @@ http://localhost:3000/Blog-de-Viajes/
 pnpm lint             # ESLint
 pnpm typecheck        # Comprobación de tipos de Nuxt y Vue
 pnpm test             # Seis tests unitarios y de componente
-pnpm test:e2e         # Diez comprobaciones E2E en Chromium
+pnpm test:e2e         # Doce comprobaciones E2E en Chromium
 pnpm images:optimize  # Regenera AVIF y WebP desde los JPG fuente
 pnpm generate         # Genera el sitio estático completo
 ```
