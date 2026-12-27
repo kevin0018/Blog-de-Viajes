@@ -1,4 +1,6 @@
 import { expect, test } from "@playwright/test";
+import { coverDestinationIds } from "../../data/destinations";
+import { expectSharpPhoto } from "./photo";
 
 test.beforeEach(async ({context}) => {
     await context.addCookies([{
@@ -26,7 +28,7 @@ test("server-renders the travel planner without overflowing on mobile", async ({
 
     const cover = page.locator("header.relative img[fetchpriority=high]");
     await expect.poll(() => cover.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
-    expect(await cover.evaluate((image: HTMLImageElement) => image.currentSrc)).toMatch(/lisbon-960\.(avif|webp)$/);
+    expect(await cover.evaluate((image: HTMLImageElement) => image.currentSrc)).toMatch(/lisbon-cover-960\.(avif|webp)$/);
 
     const stories = page.locator("main section").filter({ has: page.getByRole("heading", { name: "Del cuaderno" }) });
     const cards = stories.getByRole("article");
@@ -74,28 +76,20 @@ test.describe("high-density covers", () => {
     test.use({ deviceScaleFactor: 2 });
 
     for (const viewport of [{width: 390, height: 844}, {width: 1440, height: 900}, {width: 2560, height: 1440}]) {
-        test(`loads one Barcelona image at ${viewport.width}px only after selection`, async ({ page }) => {
+        test(`loads one correctly sized image per selected cover at ${viewport.width}px`, async ({ page }) => {
             const requests: string[] = [];
             page.on("request", request => {
-                if (request.url().includes("/barcelona-cover")) requests.push(request.url());
+                if (coverDestinationIds.some(city => request.url().includes(`/${city}-cover`))) requests.push(request.url());
             });
             await page.setViewportSize(viewport);
             await page.goto("./");
             const cover = page.locator("header.relative img[fetchpriority=high]");
-            await expect(cover).toHaveAttribute("src", /lisbon\.webp$/);
-            expect(requests).toHaveLength(0);
-            await page.getByRole("button", {name: "Portada siguiente"}).click();
-            await expect(cover).toHaveAttribute("src", /barcelona-cover\.webp$/);
-            const density = await cover.evaluate(async (image: HTMLImageElement) => {
-                await image.decode();
-                // Reading the selected file without srcset gives its physical pixel dimensions.
-                const source = new Image();
-                source.src = image.currentSrc;
-                await source.decode();
-                return Math.min(source.naturalWidth / image.clientWidth, source.naturalHeight / image.clientHeight);
-            });
-            expect(density).toBeGreaterThanOrEqual(2);
-            expect(requests).toHaveLength(1);
+            for (const [index, city] of coverDestinationIds.entries()) {
+                if (index) await page.getByRole("button", {name: "Portada siguiente"}).click();
+                await expect(cover).toHaveAttribute("src", `/Blog-de-Viajes/assets/images/${city}-cover.webp`);
+                await expectSharpPhoto(cover);
+                expect(requests).toHaveLength(index + 1);
+            }
         });
     }
 });

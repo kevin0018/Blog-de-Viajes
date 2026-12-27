@@ -15,12 +15,9 @@
             </div>
 
             <figure class="relative md:col-start-2 md:row-span-2 md:row-start-1">
-                <OptimizedImage
-                    :src="baseURL + destination.imagen"
-                    :alt="destination.alt"
+                <DestinationImage
+                    :destination="destination" placement="guide"
                     :style="{objectPosition: destination.posicionImagen}"
-                    width="640" height="640" fetchpriority="high" decoding="async"
-                    sizes="(min-width: 90rem) 39rem, (min-width: 48rem) 43vw, 100vw"
                     class="aspect-[6/5] w-full object-cover md:aspect-[4/5] lg:aspect-square"
                 />
                 <JournalStamp class="postal-mark absolute text-spain-red"/>
@@ -67,7 +64,6 @@ import { toSiteUrl } from "~/utils/site";
 const route = useRoute();
 const localePath = useLocalePath();
 const {locale, t} = useI18n();
-const { app: { baseURL } } = useRuntimeConfig();
 const slug = Array.isArray(route.params.slug) ? route.params.slug[0] : route.params.slug;
 const {articles, findDestination} = useTravelContent();
 const initialDestination = findDestination(slug ?? "");

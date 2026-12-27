@@ -25,9 +25,9 @@
             <div ref="carousel" class="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-5 lg:grid lg:grid-cols-4 lg:overflow-visible">
                 <article v-for="city in homeDestinations" :key="city.id" class="group flex w-[78vw] flex-col max-w-80 shrink-0 snap-start lg:w-auto lg:max-w-none">
                     <div class="relative isolate flex aspect-[4/5] flex-col overflow-hidden bg-spain-ink">
-                        <OptimizedImage
-                            :src="baseURL + city.imagen" :alt="city.alt" width="640" height="800" sizes="(min-width: 64rem) 24vw, 20rem"
-                            loading="lazy" decoding="async" class="absolute inset-0 -z-20 size-full object-cover transition-transform duration-500 group-hover:scale-[1.035]"
+                        <DestinationImage
+                            :destination="city" placement="home"
+                            class="absolute inset-0 -z-20 size-full object-cover transition-transform duration-500 group-hover:scale-[1.035]"
                         />
                         <div class="absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/15 to-transparent"/>
                         <span class="absolute top-4 left-4 bg-spain-yellow px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider">{{ city.estancia }}</span>
@@ -74,7 +74,6 @@
 <script setup lang="ts">
 import { toSiteUrl } from "~/utils/site";
 
-const { app: { baseURL } } = useRuntimeConfig();
 const localePath = useLocalePath();
 const { locale } = useI18n();
 const { homeDestinations, articles } = useTravelContent();

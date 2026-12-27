@@ -1,11 +1,9 @@
 <template>
     <article class="grid lg:grid-cols-[.95fr_1.05fr]">
         <header class="relative isolate flex min-h-[clamp(15rem,36svh,23rem)] flex-col justify-end bg-spain-ink px-5 pb-5 pt-20 text-white sm:px-9 sm:pb-8 lg:min-h-[35rem]">
-            <OptimizedImage
-                :src="baseURL + destination.imagen"
-                :alt="destination.alt"
+            <DestinationImage
+                :destination="destination" placement="preview"
                 :style="{objectPosition: destination.posicionImagen}"
-                width="640" height="800" sizes="(min-width: 64rem) 33rem, 100vw"
                 class="absolute inset-0 -z-20 size-full object-cover"
             />
             <div class="absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/60 via-42% to-transparent to-95% lg:via-30% lg:to-70%"/>
@@ -42,7 +40,6 @@
 import type { Destination } from "~/types/destination";
 
 const props = defineProps<{destination: Destination}>();
-const {app: {baseURL}} = useRuntimeConfig();
 const localePath = useLocalePath();
 const path = computed(() => localePath(`/destinations/${props.destination.id}`));
 </script>

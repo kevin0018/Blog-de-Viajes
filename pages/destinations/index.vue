@@ -49,15 +49,10 @@
                 class="destination-card group relative isolate flex min-w-0 flex-col gap-6 overflow-hidden bg-spain-ink text-left transition-transform duration-300 active:scale-[0.99]"
                 @click="openDestination(destino)"
             >
-                <OptimizedImage
-                    :src="`${baseURL}${destino.imagen}`"
-                    :alt="destino.alt"
+                <DestinationImage
+                    :destination="destino" placement="bento"
                     :style="{objectPosition: destino.posicionImagen}"
-                    width="960"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                    class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    class="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />
                 <div class="absolute inset-0 -z-1 bg-gradient-to-t from-spain-ink via-spain-ink/25 to-transparent"/>
 
@@ -127,8 +122,6 @@ import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
 import type { Destination, TravelBudget, TravelSeason, TravelStyle } from "~/types/destination";
 import { toSiteUrl } from "~/utils/site";
 
-// Obtén el baseURL desde la configuración del entorno (Nuxt 3)
-const { app: { baseURL } } = useRuntimeConfig();
 const localePath = useLocalePath();
 const {locale, t} = useI18n();
 const {destinations} = useTravelContent();
@@ -285,7 +278,6 @@ onUnmounted(() => {
 }
 
 .destination-card { min-height: 19rem; }
-.destination-card :deep(picture) { display: block; position: absolute; inset: 0; z-index: -2; }
 .destination-card:nth-child(3n + 1) { min-height: 24rem; }
 
 @media (min-width: 48rem) {
