@@ -23,11 +23,9 @@ await Promise.all(jpegFiles.map(async (file) => {
 }));
 
 const responsiveImages = [
-    ...Object.entries(variants).map(([name, [width]]) => ({
+    ...Object.entries(variants).flatMap(([name, widths]) => widths.slice(0, -1).map(width => ({
         source: `${name}.jpg`, basename: `${name}-${width}`, width,
-    })),
-    { source: "about.jpg", basename: "about-960", width: 960 },
-    { source: "about.jpg", basename: "about-1440", width: 1440 },
+    }))),
     { source: "header-bg-1920.jpg", basename: "header-bg-640", width: 640 },
     { source: "header-bg-1920.jpg", basename: "header-bg-1440", width: 1440 },
 ];

@@ -28,3 +28,28 @@ test("keeps the route action above the fold on a laptop", async ({page}) => {
     await expect(page).toHaveURL(/\/Blog-de-Viajes\/destinations$/);
     await expect(page.getByRole("heading", {name: "Destinos", level: 1})).toBeVisible();
 });
+
+test("uses one continuous photograph on About and Contact only", async ({page}) => {
+    await page.setViewportSize({width: 1366, height: 768});
+    await page.goto("en/about");
+    const backdrop = page.locator("main figure img");
+    const checkBackdrop = async (author: string) => {
+        await expect(page.getByRole("link", {name: author})).toBeVisible();
+        await backdrop.evaluate((image: HTMLImageElement) => image.decode());
+        const bounds = await backdrop.boundingBox();
+        const layout = await page.locator(".app-wrapper").boundingBox();
+        expect(bounds!.y).toBe(layout!.y);
+        expect(bounds!.height).toBeCloseTo(layout!.height, 0);
+        expect(bounds!.width).toBeGreaterThanOrEqual(layout!.width);
+    };
+
+    await checkBackdrop("Urban Vintage");
+    await page.getByRole("link", {name: "Get in touch"}).click();
+    await expect(page).toHaveURL(/\/en\/contact$/);
+    await checkBackdrop("Mai Sakura");
+    await expect(page.getByRole("link", {name: "Suggest a destination"})).toHaveAttribute("href", "https://github.com/kevin0018/Blog-de-Viajes/issues/new");
+    await page.locator("footer").getByRole("link", {name: "Journal"}).click();
+    await expect(page).toHaveURL(/\/en\/blog$/);
+    await expect(page.locator(".photo-layout")).toHaveCount(0);
+    await expect(page.locator("header.relative > div").first()).toHaveCSS("background-color", "rgb(182, 44, 32)");
+});

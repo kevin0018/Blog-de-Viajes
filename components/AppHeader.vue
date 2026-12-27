@@ -1,12 +1,12 @@
 <template>
-    <header ref="headerElement" class="relative bg-spain-paper">
-        <div class="text-white" :class="home ? 'absolute inset-x-0 top-0 z-10' : 'bg-spain-red'">
+    <header ref="headerElement" class="relative" :class="photographic ? 'bg-black/65' : 'bg-spain-paper'">
+        <div class="text-white" :class="home ? 'absolute inset-x-0 top-0 z-10' : {'bg-spain-red': !photographic}">
             <AppMasthead :inert="showStickyHeader" :links="navLinks" :menu-open="mobileMenuOpen" @toggle="toggleMobileMenu"/>
         </div>
         <TravelCover v-if="home"/>
     </header>
     <transition name="sticky-nav">
-        <header v-if="showStickyHeader" class="fixed inset-x-0 top-0 z-[60] bg-spain-red text-white shadow-md">
+        <header v-if="showStickyHeader" class="fixed inset-x-0 top-0 z-[60] text-white shadow-md" :class="photographic ? 'bg-spain-ink/95' : 'bg-spain-red'">
             <AppMasthead :links="navLinks" :menu-open="mobileMenuOpen" @toggle="toggleMobileMenu"/>
         </header>
     </transition>
@@ -103,7 +103,7 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 
-defineProps({home: Boolean});
+defineProps({home: Boolean, photographic: Boolean});
 const {destinations} = useTravelContent();
 const { app: { baseURL } } = useRuntimeConfig();
 const route = useRoute();

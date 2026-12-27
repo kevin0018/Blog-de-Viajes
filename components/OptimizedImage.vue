@@ -21,8 +21,11 @@ const sources = computed(() => {
     const name = props.src.split("/").pop()?.replace(/\.webp$/, "");
     if (!props.sizes || !name || !Object.hasOwn(variants, name)) return { avif, webp: undefined };
 
-    const [small, original] = variants[name as keyof typeof variants];
-    const srcset = (src: string) => `${src.replace(/\.(avif|webp)$/, `-${small}.$1`)} ${small}w, ${src} ${original}w`;
+    const widths = variants[name as keyof typeof variants];
+    const srcset = (src: string) => widths.map((width, index) => {
+        const path = index === widths.length - 1 ? src : src.replace(/\.(avif|webp)$/, `-${width}.$1`);
+        return `${path} ${width}w`;
+    }).join(", ");
     return { avif: srcset(avif), webp: srcset(props.src) };
 });
 </script>
