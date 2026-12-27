@@ -1,62 +1,63 @@
 <template>
-    <article class="mx-auto max-w-[82rem] px-5 pb-16 pt-6 sm:px-8 lg:px-12">
-        <NuxtLink :to="localePath('/destinations')" class="inline-flex items-center gap-2 py-2 text-sm font-semibold text-spain-red hover:underline">
-            <Icon name="mdi:arrow-left" class="size-4"/>
+    <article class="mx-auto max-w-[90rem] px-[clamp(1.25rem,5vw,5rem)] pb-16">
+        <NuxtLink :to="localePath('/destinations')" class="my-4 inline-flex items-center gap-2 py-2 font-bold text-spain-red hover:text-spain-wine focus-visible:outline-spain-wine">
+            <Icon name="mdi:arrow-left" class="size-5"/>
             {{ $t('destinations.back') }}
         </NuxtLink>
 
-        <div class="guide-cover">
-            <header class="guide-story">
-                <p class="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-spain-yellow">
-                    <span aria-hidden="true" class="h-px w-9 bg-current"/>
-                    {{ destination.pais }}
-                </p>
+        <header class="grid items-center gap-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:gap-x-[7%] md:gap-y-0">
+            <div class="self-end">
+                <p class="editorial-label">{{ destination.pais }}</p>
                 <h1 class="guide-title">{{ destination.nombre }}</h1>
-                <p class="max-w-md text-lg leading-relaxed sm:text-xl">{{ destination.descripcion }}</p>
-                <dl class="my-6 grid grid-cols-2 gap-4 border-y border-white/30 py-4">
-                    <div>
-                        <dt class="guide-label">{{ $t('destinations.idealStay') }}</dt>
-                        <dd class="mt-1 font-bold">{{ destination.estancia }}</dd>
-                    </div>
-                    <div>
-                        <dt class="guide-label">{{ $t('destinations.bestTime') }}</dt>
-                        <dd class="mt-1 font-bold">{{ destination.mejorEpoca }}</dd>
-                    </div>
-                </dl>
-                <a href="#itinerary" class="inline-flex min-h-12 items-center gap-3 self-start bg-spain-yellow px-5 font-semibold text-spain-ink hover:bg-spain-paper">
-                    {{ $t('guide.plan') }} <Icon name="mdi:arrow-down" class="size-5"/>
-                </a>
-            </header>
-            <figure class="guide-figure">
+                <p class="max-w-lg text-pretty text-lg leading-relaxed text-spain-ink/80 sm:text-xl lg:text-2xl">
+                    {{ destination.descripcion }}
+                </p>
+            </div>
+
+            <figure class="relative md:col-start-2 md:row-span-2 md:row-start-1">
                 <OptimizedImage
                     :src="baseURL + destination.imagen"
                     :alt="destination.alt"
                     :style="{objectPosition: destination.posicionImagen}"
-                    width="960"
-                    height="720"
-                    fetchpriority="high"
-                    class="absolute inset-0 size-full object-cover"
+                    width="640" height="640" fetchpriority="high" decoding="async"
+                    sizes="(min-width: 90rem) 39rem, (min-width: 48rem) 43vw, 100vw"
+                    class="aspect-[6/5] w-full object-cover md:aspect-[4/5] lg:aspect-square"
                 />
-                <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 via-black/60 to-transparent px-5 pb-4 pt-10 text-sm text-white">
-                    {{ $t('common.photoBy') }}
-                    <a :href="destination.creditoAutorUrl" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">{{ destination.autor }}</a>
-                    {{ $t('common.on') }}
-                    <a :href="destination.creditoUnsplashUrl" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">Unsplash</a>
+                <JournalStamp class="postal-mark absolute text-spain-red"/>
+                <figcaption class="mt-2 text-right text-spain-ink/70">
+                    <PhotoCredit :photo="destination"/>
                 </figcaption>
             </figure>
-        </div>
 
-        <section class="my-12 grid gap-6 border-t border-spain-sand pt-7 lg:my-16 lg:grid-cols-[1fr_2fr] lg:gap-12">
-            <h2 class="max-w-sm text-4xl font-bold leading-tight text-spain-wine sm:text-5xl">{{ $t('guide.startingPoints') }}</h2>
-            <ol>
-                <li v-for="(plan, index) in destination.planes" :key="plan" class="grid grid-cols-[3rem_1fr] items-baseline gap-3 border-b border-spain-sand py-4 first:pt-0">
-                    <span aria-hidden="true" class="font-display text-3xl italic text-spain-red">{{ String(index + 1).padStart(2, '0') }}</span>
-                    <p class="text-lg leading-relaxed">{{ plan }}</p>
-                </li>
-            </ol>
+            <div class="self-start md:mt-8">
+                <GuideFacts :destination="destination" class="text-lg"/>
+                <a href="#itinerary" class="mt-7 inline-flex items-center gap-4 rounded-full bg-spain-red px-6 py-3.5 font-bold text-white hover:bg-spain-wine focus-visible:outline-spain-wine">
+                    <Icon name="mdi:map-marker-path" class="size-5"/>
+                    {{ $t('guide.plan') }}
+                    <Icon name="mdi:arrow-down" class="size-5"/>
+                </a>
+            </div>
+        </header>
+
+        <section class="my-10 grid items-start gap-6 border-t border-spain-sand pt-9 md:my-16 md:grid-cols-[2fr_3fr] md:gap-12 lg:pt-14">
+            <h2 class="text-balance text-4xl font-bold leading-[1.05] text-spain-wine lg:text-6xl">{{ $t('guide.startingPoints') }}</h2>
+            <GuidePlans :plans="destination.planes" class="divide-y divide-spain-sand text-lg sm:text-xl [&>li]:py-5 [&>li:first-child]:pt-0 [&>li:last-child]:pb-0"/>
         </section>
 
-        <TripPlanner id="itinerary" class="scroll-mt-24" :destination="destination"/>
+        <TripPlanner id="itinerary" tabindex="-1" class="scroll-mt-24 focus-visible:outline-spain-wine" :destination="destination"/>
+
+        <aside v-if="story" class="mt-12 border-t border-spain-sand pt-8 lg:mt-16">
+            <NuxtLink :to="localePath(`/blog/${story.slug}`)" class="group grid items-center gap-4 focus-visible:outline-spain-wine lg:grid-cols-[minmax(17rem,2fr)_3fr_auto] lg:gap-10">
+                <div>
+                    <p class="editorial-label">{{ $t('blog.selection') }}</p>
+                    <h2 class="mt-4 text-balance text-3xl font-bold leading-tight group-hover:text-spain-red sm:text-4xl">{{ story.titulo }}</h2>
+                </div>
+                <p class="max-w-xl text-pretty text-lg leading-relaxed text-spain-ink/80">{{ story.resumen }}</p>
+                <span class="inline-flex items-center gap-2 font-bold text-spain-red">
+                    {{ $t('common.readMore') }} <Icon name="mdi:arrow-right" class="size-5"/>
+                </span>
+            </NuxtLink>
+        </aside>
     </article>
 </template>
 
@@ -68,13 +69,15 @@ const localePath = useLocalePath();
 const {locale, t} = useI18n();
 const { app: { baseURL } } = useRuntimeConfig();
 const slug = Array.isArray(route.params.slug) ? route.params.slug[0] : route.params.slug;
-const {findDestination} = useTravelContent();
+const {articles, findDestination} = useTravelContent();
 const initialDestination = findDestination(slug ?? "");
 
 if (!initialDestination) {
     throw createError({ statusCode: 404, statusMessage: t("destinations.notFound") });
 }
 const destination = computed(() => findDestination(slug ?? "")!);
+
+const story = computed(() => articles.value.find(post => post.destinationId === destination.value.id));
 
 useSeoMeta({
     title: computed(() => `${destination.value.nombre} · ${locale.value === "en" ? "Travel Journal" : "Blog de Viajes"}`),
@@ -109,35 +112,23 @@ useJsonLd([
 </script>
 
 <style scoped>
-.guide-cover {
-    display: grid;
-    margin-top: 1rem;
-    background: var(--color-spain-wine);
-}
-.guide-story {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-width: 0;
-    padding: clamp(1.5rem, 4vw, 4rem);
-    color: var(--color-spain-paper);
-}
 .guide-title {
-    margin: 1rem 0;
-    font-size: clamp(3.4rem, 6.8vw, 6.5rem);
+    margin: 1.25rem 0;
+    font-size: clamp(2.7rem, 14vw, 6rem);
     font-weight: 700;
     line-height: .98;
     letter-spacing: -.055em;
+    text-wrap: balance;
 }
-.guide-label {
-    color: var(--color-spain-yellow);
-    font: 500 .72rem/1.5 var(--font-utility);
-    text-transform: uppercase;
-    letter-spacing: .06em;
+.postal-mark {
+    width: clamp(6rem, 11vw, 10rem);
+    left: -1rem;
+    bottom: 3rem;
+    transform: rotate(-10deg);
+    background: radial-gradient(circle closest-side at 32% 50%, var(--color-spain-paper) 98%, transparent);
 }
-.guide-figure { position: relative; min-height: clamp(18rem, 56vw, 28rem); }
-@media (min-width: 56rem) {
-    .guide-cover { grid-template-columns: 1fr 1.05fr; }
-    .guide-figure { min-height: clamp(27rem, 35vw, 34rem); }
+@media (min-width: 48rem) {
+    .guide-title { font-size: clamp(3rem, 6.7vw, 6.25rem); }
+    .postal-mark { left: -11%; bottom: 12%; }
 }
 </style>
