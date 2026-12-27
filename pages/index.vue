@@ -61,16 +61,8 @@
             </div>
         </section>
 
-        <section class="relative flex min-h-[22rem] items-center overflow-hidden px-4 py-20 sm:px-6 lg:min-h-[28rem]">
-            <OptimizedImage
-                :src="`${baseURL}assets/images/about-1440.webp`"
-                alt=""
-                width="1440"
-                height="956"
-                loading="lazy"
-                decoding="async"
-                class="absolute inset-0 h-full w-full object-cover object-center"
-            />
+        <section class="relative flex min-h-[20rem] items-center overflow-hidden px-4 pb-12 pt-14 sm:px-6 md:min-h-[clamp(23rem,44vw,48rem)] md:py-20">
+            <AboutPhoto alt="" loading="lazy" class="absolute inset-0 size-full object-cover object-[35%_66%]"/>
             <div class="absolute inset-0 bg-spain-ink/65"/>
             <div
                 class="relative z-10 mx-auto max-w-3xl text-center"
@@ -81,7 +73,7 @@
                 </p>
                 <nuxt-link
                     :to="localePath('/about')"
-                    class="mt-8 inline-flex items-center gap-2 rounded-full bg-spain-yellow px-8 py-3 font-semibold text-spain-ink transition-colors hover:bg-spain-paper"
+                    class="mt-14 md:mt-8 inline-flex items-center gap-2 rounded-full bg-spain-yellow px-8 py-3 font-semibold text-spain-ink transition-colors hover:bg-spain-paper"
                 >
                     {{ $t('home.aboutCta') }}
                     <Icon name="mdi:arrow-right" class="h-5 w-5"/>
