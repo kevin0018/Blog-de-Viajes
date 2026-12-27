@@ -1,6 +1,6 @@
 <template>
-    <div class="app-wrapper">
-        <AppHeader :home="homePage" />
+    <div class="app-wrapper" :class="{'photo-layout': route.meta.photoBackdrop}">
+        <AppHeader :home="homePage" :photographic="route.meta.photoBackdrop" />
         <main>
             <NuxtPage />
         </main>
@@ -38,5 +38,21 @@ html, body {
 
 main {
   flex: 1;
+}
+
+/* The page photograph spans the masthead, main content and footer. */
+.photo-layout {
+  position: relative;
+  isolation: isolate;
+  background: var(--color-spain-ink);
+}
+
+.photo-layout > main {
+  display: grid;
+}
+
+.photo-layout > footer {
+  background: rgb(18 14 11 / 74%);
+  border-top: 1px solid rgb(255 255 255 / 28%);
 }
 </style>

@@ -1,11 +1,11 @@
 <template>
-    <section class="flex min-h-[70svh] items-center bg-spain-paper px-5 py-14 sm:px-8 lg:py-24">
-        <div class="mx-auto grid w-full min-w-0 max-w-md items-center gap-7 sm:max-w-xl lg:max-w-6xl lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-            <div class="min-w-0 text-spain-ink">
-                <h1 class="mx-auto max-w-xl text-6xl font-bold leading-none text-spain-red sm:text-7xl lg:mx-0 lg:text-8xl">
+    <PageBackdrop :photo="harbour" shaded>
+        <div class="mx-auto my-auto grid w-full py-4 sm:py-8 lg:py-16 min-w-0 max-w-md items-center gap-7 sm:max-w-xl lg:max-w-6xl lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+            <div class="min-w-0 text-white">
+                <h1 class="mx-auto max-w-xl text-6xl font-bold leading-none text-balance sm:text-7xl lg:mx-0 lg:text-[clamp(4.5rem,7.5vw,6rem)]">
                     {{ $t('contact.title') }}
                 </h1>
-                <p class="mx-auto mt-5 max-w-lg text-base leading-7 text-spain-ink/80 sm:text-lg lg:mx-0">
+                <p class="mx-auto mt-5 max-w-lg text-base leading-7 text-pretty sm:text-lg lg:mx-0">
                     {{ $t('contact.lead') }}
                 </p>
             </div>
@@ -38,11 +38,15 @@
                 </div>
             </aside>
         </div>
-    </section>
+    </PageBackdrop>
 </template>
 
 <script setup lang="ts">
 import { toSiteUrl } from "~/utils/site";
+definePageMeta({photoBackdrop: true});
+
+const {findDestination} = useTravelContent();
+const harbour = computed(() => findDestination("copenhagen"));
 const {locale} = useI18n();
 
 useSeoMeta({

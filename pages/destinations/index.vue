@@ -49,15 +49,10 @@
                 class="destination-card group relative isolate flex min-w-0 flex-col gap-6 overflow-hidden bg-spain-ink text-left transition-transform duration-300 active:scale-[0.99]"
                 @click="openDestination(destino)"
             >
-                <OptimizedImage
-                    :src="`${baseURL}${destino.imagen}`"
-                    :alt="destino.alt"
+                <DestinationImage
+                    :destination="destino" placement="bento"
                     :style="{objectPosition: destino.posicionImagen}"
-                    width="960"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                    class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    class="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />
                 <div class="absolute inset-0 -z-1 bg-gradient-to-t from-spain-ink via-spain-ink/25 to-transparent"/>
 
@@ -103,108 +98,21 @@
 
         <dialog
             ref="destinationDialog"
-            class="destination-dialog m-auto max-h-[calc(100dvh-1rem)] w-[min(72rem,calc(100%-1rem))] overflow-auto rounded-3xl border-0 bg-spain-paper p-0 text-spain-ink shadow-2xl sm:max-h-[calc(100dvh-2rem)] sm:w-[min(72rem,calc(100%-2rem))]"
+            class="destination-dialog m-auto max-w-none max-h-[calc(100dvh-1rem)] w-[min(70rem,calc(100%-1rem))] overflow-auto overscroll-contain border-0 bg-spain-paper p-0 text-spain-ink shadow-2xl sm:max-h-[calc(100dvh-3rem)] sm:w-[min(70rem,calc(100%-3rem))]"
             :aria-labelledby="activeDestination ? `destination-title-${activeDestination.id}` : undefined"
-            @close="activeDestination = null"
+            @close="handleDialogClose"
             @click="handleDialogClick"
         >
-            <div
-                v-if="activeDestination"
-                class="relative grid min-h-[32rem] lg:grid-cols-[0.9fr_1.1fr]"
-            >
+            <div class="sticky top-0 z-10 h-0">
                 <button
-                    type="button"
-                    :aria-label="$t('destinations.close')"
-                    class="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-spain-wine text-white shadow-lg transition hover:bg-spain-red"
+                    type="button" :aria-label="$t('destinations.close')"
+                    class="absolute right-3 top-3 grid size-11 place-items-center rounded-full bg-spain-paper text-spain-ink shadow-sm hover:bg-spain-yellow focus-visible:outline-spain-wine"
                     @click="closeDestination"
                 >
-                    <Icon name="mdi:close" class="h-6 w-6"/>
+                    <Icon name="mdi:close" class="size-6"/>
                 </button>
-
-                <div class="relative min-h-72 overflow-hidden lg:min-h-full">
-                    <OptimizedImage
-                        :src="`${baseURL}${activeDestination.imagen}`"
-                        :alt="activeDestination.alt"
-                        :style="{objectPosition: activeDestination.posicionImagen}"
-                        width="960"
-                        height="960"
-                        class="absolute inset-0 h-full w-full object-cover"
-                    />
-                    <div class="absolute inset-0 bg-gradient-to-t from-spain-ink/70 via-transparent to-transparent lg:bg-gradient-to-r"/>
-                </div>
-
-                <div class="p-7 sm:p-10 lg:p-12">
-                    <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-spain-red">
-                        {{ activeDestination.pais }}
-                    </p>
-                    <h2
-                        :id="`destination-title-${activeDestination.id}`"
-                        class="mt-3 text-4xl font-bold text-spain-wine sm:text-7xl"
-                    >
-                        {{ activeDestination.nombre }}
-                    </h2>
-                    <p class="mt-5 text-base leading-7 text-spain-ink/75">
-                        {{ activeDestination.descripcion }}
-                    </p>
-
-                    <dl class="mt-7 grid grid-cols-2 gap-3">
-                        <div class="rounded-2xl border border-spain-sand bg-spain-surface p-4">
-                            <dt class="font-mono text-[0.68rem] font-semibold uppercase tracking-wider text-spain-red">
-                                {{ $t('destinations.idealStay') }}
-                            </dt>
-                            <dd class="mt-2 font-semibold">{{ activeDestination.estancia }}</dd>
-                        </div>
-                        <div class="rounded-2xl border border-spain-sand bg-spain-surface p-4">
-                            <dt class="font-mono text-[0.68rem] font-semibold uppercase tracking-wider text-spain-red">
-                                {{ $t('destinations.bestTime') }}
-                            </dt>
-                            <dd class="mt-2 font-semibold">{{ activeDestination.mejorEpoca }}</dd>
-                        </div>
-                    </dl>
-
-                    <h3 class="mt-8 text-xl font-bold">{{ $t('destinations.starterPlan') }}</h3>
-                    <ul class="mt-4 grid gap-3">
-                        <li
-                            v-for="plan in activeDestination.planes"
-                            :key="plan"
-                            class="flex gap-3 text-sm leading-6 text-spain-ink/75"
-                        >
-                            <Icon name="mdi:map-marker-outline" class="mt-0.5 h-5 w-5 shrink-0 text-spain-red"/>
-                            {{ plan }}
-                        </li>
-                    </ul>
-
-                    <nuxt-link
-                        :to="localePath(`/destinations/${activeDestination.id}`)"
-                        class="mt-8 inline-flex items-center gap-2 rounded-full bg-spain-red px-6 py-3 font-semibold text-white transition-colors hover:bg-spain-wine"
-                        @click="closeDestination"
-                    >
-                        {{ $t('destinations.fullGuide') }}
-                        <Icon name="mdi:arrow-right" class="h-5 w-5"/>
-                    </nuxt-link>
-
-                    <p class="mt-8 border-t border-spain-sand pt-4 text-xs text-spain-ink/65">
-                        {{ $t('common.photoBy') }}
-                        <a
-                            :href="activeDestination.creditoAutorUrl"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="underline transition-colors hover:text-spain-red"
-                        >
-                            {{ activeDestination.autor }}
-                        </a>
-                        {{ $t('common.on') }}
-                        <a
-                            :href="activeDestination.creditoUnsplashUrl"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="underline transition-colors hover:text-spain-red"
-                        >
-                            Unsplash
-                        </a>
-                    </p>
-                </div>
             </div>
+            <DestinationPreview v-if="activeDestination" :destination="activeDestination"/>
         </dialog>
     </section>
 </template>
@@ -214,8 +122,6 @@ import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
 import type { Destination, TravelBudget, TravelSeason, TravelStyle } from "~/types/destination";
 import { toSiteUrl } from "~/utils/site";
 
-// Obtén el baseURL desde la configuración del entorno (Nuxt 3)
-const { app: { baseURL } } = useRuntimeConfig();
 const localePath = useLocalePath();
 const {locale, t} = useI18n();
 const {destinations} = useTravelContent();
@@ -246,10 +152,16 @@ const openDestination = async (destination: Destination) => {
     activeDestination.value = destination;
     await nextTick();
     destinationDialog.value?.showModal();
+    destinationDialog.value?.scrollTo(0, 0);
 };
 
 const closeDestination = () => {
     destinationDialog.value?.close();
+};
+
+const handleDialogClose = () => {
+    // The native close event can arrive after the next guide has opened.
+    if (!destinationDialog.value?.open) activeDestination.value = null;
 };
 
 const handleDialogClick = (event: MouseEvent) => {
@@ -261,10 +173,10 @@ const handleDialogClick = (event: MouseEvent) => {
 type FilterValue = "all" | "short" | "medium" | "long" | TravelSeason | TravelBudget | TravelStyle;
 type FilterKey = "duration" | "season" | "budget" | "style";
 
-const duration = ref<FilterValue>("all");
-const season = ref<FilterValue>("all");
-const budget = ref<FilterValue>("all");
-const style = ref<FilterValue>("all");
+const duration = useState<FilterValue>("destinations:duration", () => "all");
+const season = useState<FilterValue>("destinations:season", () => "all");
+const budget = useState<FilterValue>("destinations:budget", () => "all");
+const style = useState<FilterValue>("destinations:style", () => "all");
 const filterModels: Record<FilterKey, typeof duration> = { duration, season, budget, style };
 const filters = computed<readonly { key: FilterKey; label: string; options: readonly { value: FilterValue; label: string }[] }[]>(() => [
     { key: "duration", label: t("filters.duration"), options: [
@@ -320,12 +232,12 @@ useSeoMeta({
 useJsonLd({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Destinos",
-    url: toSiteUrl("destinations"),
+    name: t("destinations.title"),
+    url: toSiteUrl(localePath("/destinations")),
     mainEntity: destinations.value.map((destination) => ({
         "@type": "Place",
         name: destination.nombre,
-        url: toSiteUrl(`destinations/${destination.id}`),
+        url: toSiteUrl(localePath(`/destinations/${destination.id}`)),
     })),
 });
 
@@ -366,7 +278,6 @@ onUnmounted(() => {
 }
 
 .destination-card { min-height: 19rem; }
-.destination-card :deep(picture) { display: block; position: absolute; inset: 0; z-index: -2; }
 .destination-card:nth-child(3n + 1) { min-height: 24rem; }
 
 @media (min-width: 48rem) {

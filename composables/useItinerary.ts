@@ -1,5 +1,7 @@
 import type { ItineraryStop, SavedItinerary, TripDuration } from "~/types/itinerary";
 import {
+    DEFAULT_DURATION,
+    MAX_STOPS,
     isTripDuration,
     normalizeStopIds,
     parseSavedItinerary,
@@ -15,8 +17,8 @@ export const useItinerary = (
 ) => {
     const route = useRoute();
     const router = useRouter();
-    const days = ref<TripDuration>(3);
-    const selectedStopIds = ref<string[]>(availableStops.slice(0, 3).map(({ id }) => id));
+    const days = ref<TripDuration>(DEFAULT_DURATION);
+    const selectedStopIds = ref<string[]>(availableStops.slice(0, DEFAULT_DURATION).map(({ id }) => id));
     const ready = ref(false);
     const shareStatus = ref<"idle" | "copied" | "error">("idle");
 
@@ -78,7 +80,7 @@ export const useItinerary = (
 
     const addStop = (id: string) => {
         if (availableIds.has(id) && !selectedStopIds.value.includes(id)) {
-            selectedStopIds.value = [...selectedStopIds.value, id].slice(0, 5);
+            selectedStopIds.value = [...selectedStopIds.value, id].slice(0, MAX_STOPS);
         }
     };
 
@@ -91,8 +93,8 @@ export const useItinerary = (
     };
 
     const resetItinerary = () => {
-        days.value = 3;
-        selectedStopIds.value = availableStops.slice(0, 3).map(({ id }) => id);
+        days.value = DEFAULT_DURATION;
+        selectedStopIds.value = availableStops.slice(0, DEFAULT_DURATION).map(({ id }) => id);
     };
 
     const shareItinerary = async () => {
@@ -103,7 +105,7 @@ export const useItinerary = (
             paradas: selectedStopIds.value.join(","),
         };
 
-        await router.replace({ query });
+        await router.replace({ query, hash: route.hash });
 
         try {
             await navigator.clipboard.writeText(window.location.href);
@@ -113,12 +115,20 @@ export const useItinerary = (
         }
     };
 
-    onMounted(() => {
+    const restoreItinerary = () => {
         if (!readSharedState()) {
             readSavedState();
         }
         ready.value = true;
-    });
+    };
+
+    // On static entry Nuxt restores the visitor's query after mounting the page.
+    const nuxtApp = useNuxtApp();
+    if (nuxtApp.isHydrating) {
+        onScopeDispose(nuxtApp.hooks.hookOnce("app:suspense:resolve", restoreItinerary));
+    } else {
+        onMounted(restoreItinerary);
+    }
 
     watch([days, selectedStopIds], () => {
         if (!ready.value) return;
@@ -126,6 +136,7 @@ export const useItinerary = (
 
         if (typeof route.query.dias === "string" || typeof route.query.paradas === "string") {
             void router.replace({
+                hash: route.hash,
                 query: {
                     ...route.query,
                     dias: String(days.value),

@@ -1,37 +1,12 @@
 <template>
-    <header ref="headerElement" class="relative bg-spain-paper">
-        <div class="bg-spain-red text-white">
-            <AppMasthead :links="navLinks" :menu-open="mobileMenuOpen" @toggle="toggleMobileMenu"/>
+    <header ref="headerElement" class="relative" :class="photographic ? 'bg-black/65' : 'bg-spain-paper'">
+        <div class="text-white" :class="home ? 'absolute inset-x-0 top-0 z-10' : {'bg-spain-red': !photographic}">
+            <AppMasthead :inert="showStickyHeader" :links="navLinks" :menu-open="mobileMenuOpen" @toggle="toggleMobileMenu"/>
         </div>
-        <section v-if="home && coverCity" aria-labelledby="home-hero-title" class="cover-spread">
-            <div class="cover-story">
-                <p class="editorial-label">{{ $t('hero.kicker', {count: destinations.length}) }}</p>
-                <h1 id="home-hero-title" class="cover-title">
-                    <span class="block">{{ $t('hero.title1') }}</span>
-                    <em class="block">{{ $t('hero.title2') }}</em>
-                </h1>
-                <p class="max-w-md text-lg leading-relaxed">{{ $t('hero.copy') }}</p>
-                <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-                    <NuxtLink :to="localePath('/destinations')" class="inline-flex items-center gap-3 bg-spain-red px-5 py-3 font-bold text-white hover:bg-spain-wine">
-                        {{ $t('hero.route') }} <Icon name="mdi:arrow-right" class="size-5"/>
-                    </NuxtLink>
-                    <NuxtLink :to="localePath('/blog')" class="py-3 font-semibold underline decoration-spain-red underline-offset-4">{{ $t('hero.journal') }}</NuxtLink>
-                </div>
-            </div>
-            <figure class="cover-photo">
-                <OptimizedImage :src="baseURL + coverCity.imagen" :alt="coverCity.alt" width="960" height="720" fetchpriority="high" class="absolute inset-0 size-full object-cover"/>
-                <figcaption class="cover-caption">
-                    <p class="font-mono text-xs uppercase tracking-widest">{{ $t('hero.next') }} · {{ coverCity.pais }}</p>
-                    <NuxtLink :to="localePath(`/destinations/${coverCity.id}`)" class="mt-1 inline-flex items-center gap-4 font-display text-5xl font-bold hover:underline sm:text-6xl">
-                        {{ coverCity.nombre }} <Icon name="mdi:arrow-top-right" class="size-7"/>
-                    </NuxtLink>
-                    <p class="mt-3 text-xs">{{ $t('common.photoBy') }} <a :href="coverCity.creditoAutorUrl" class="underline">{{ coverCity.autor }}</a> {{ $t('common.on') }} <a :href="coverCity.creditoUnsplashUrl" class="underline">Unsplash</a></p>
-                </figcaption>
-            </figure>
-        </section>
+        <TravelCover v-if="home"/>
     </header>
     <transition name="sticky-nav">
-        <header v-if="showStickyHeader" class="fixed inset-x-0 top-0 z-[60] bg-spain-red text-white shadow-md">
+        <header v-if="showStickyHeader" class="fixed inset-x-0 top-0 z-[60] text-white shadow-md" :class="photographic ? 'bg-spain-ink/95' : 'bg-spain-red'">
             <AppMasthead :links="navLinks" :menu-open="mobileMenuOpen" @toggle="toggleMobileMenu"/>
         </header>
     </transition>
@@ -109,7 +84,7 @@
                     </nav>
 
                     <nuxt-link
-                        :to="switchLocalePath(otherLocale)"
+                        :to="switchLocalePath(otherLocale)" :lang="otherLocale" :hreflang="otherLocale"
                         class="mt-4 flex min-h-14 touch-manipulation items-center justify-between rounded-2xl bg-spain-yellow px-5 font-semibold text-spain-ink transition-transform active:scale-[0.985]"
                         @click="closeMobileMenu"
                     >
@@ -128,9 +103,8 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 
-defineProps({home: Boolean});
-const {findDestination, destinations} = useTravelContent();
-const coverCity = computed(() => findDestination("barcelona"));
+defineProps({home: Boolean, photographic: Boolean});
+const {destinations} = useTravelContent();
 const { app: { baseURL } } = useRuntimeConfig();
 const route = useRoute();
 const localePath = useLocalePath();

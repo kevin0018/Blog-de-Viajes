@@ -723,6 +723,7 @@ export const destinations: readonly Destination[] = [
     },
 ];
 
+export const coverDestinationIds = ["lisbon", "barcelona", "istanbul", "sydney"];
 export const homeDestinationIds = ["kyoto", "mexico-city", "cape-town", "copenhagen"];
 
 export const homeDestinations = homeDestinationIds.map((id) => {

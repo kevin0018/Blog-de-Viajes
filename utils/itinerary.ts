@@ -1,11 +1,16 @@
-import type { SavedItinerary, TripDuration } from "~/types/itinerary";
+import { TRIP_DURATIONS, type SavedItinerary, type TripDuration } from "~/types/itinerary";
 
 export interface ItineraryState {
     days: TripDuration;
     stopIds: string[];
 }
 
-export const VALID_DURATIONS: readonly TripDuration[] = [1, 3, 5];
+export const VALID_DURATIONS: readonly TripDuration[] = TRIP_DURATIONS;
+export const DEFAULT_DURATION: TripDuration = 3;
+export const MAX_STOPS = 5;
+
+export const formatDurations = (locale: string) =>
+    new Intl.ListFormat(locale, {type: "disjunction"}).format(VALID_DURATIONS.map(String));
 
 export const isTripDuration = (value: number): value is TripDuration => (
     VALID_DURATIONS.includes(value as TripDuration)
@@ -14,7 +19,7 @@ export const isTripDuration = (value: number): value is TripDuration => (
 export const normalizeStopIds = (
     ids: readonly string[],
     availableIds: ReadonlySet<string>,
-) => [...new Set(ids)].filter((id) => availableIds.has(id)).slice(0, 5);
+) => [...new Set(ids)].filter((id) => availableIds.has(id)).slice(0, MAX_STOPS);
 
 export const parseSharedItinerary = (
     durationValue: unknown,
