@@ -8,9 +8,11 @@ test.beforeEach(async ({context}) => {
     }]);
 });
 
-test("introduces the travel planner without overflowing on mobile", async ({ page }) => {
+test("server-renders the travel planner without overflowing on mobile", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/");
+    const response = await page.goto("./");
+    expect(response?.status()).toBe(200);
+    expect(await response?.text()).toContain('id="home-hero-title"');
 
     await expect(page.getByRole("heading", { name: "Traza el viaje antes de salir." })).toBeVisible();
     await expect(page.getByRole("link", { name: "Empezar una ruta" })).toHaveAttribute(
