@@ -138,3 +138,8 @@ pnpm deploy
 Las guías son puntos de partida editoriales, no información en tiempo real sobre
 visados, seguridad, precios o accesibilidad. Las fotografías proceden de
 Unsplash y mantienen la atribución de sus autores en la interfaz.
+
+La portada de Barcelona utiliza una copia de 4000 px de la [fotografía de Logan Armstrong](https://unsplash.com/es/fotos/vista-aerea-de-los-edificios-de-la-ciudad-durante-el-dia-hVhfqhDYciU)
+con [licencia de Unsplash](https://unsplash.com/license). El original se guarda en
+`assets/images`, fuera del sitio estático. Ejecuta `pnpm images:optimize barcelona-cover`
+para regenerar sus archivos AVIF y WebP. El catálogo conserva la versión pequeña.

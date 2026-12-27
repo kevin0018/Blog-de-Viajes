@@ -69,3 +69,33 @@ test("does not reset a manual scroll after opening the travel journal", async ({
 
     expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
 });
+
+test.describe("high-density covers", () => {
+    test.use({ deviceScaleFactor: 2 });
+
+    for (const viewport of [{width: 390, height: 844}, {width: 1440, height: 900}, {width: 2560, height: 1440}]) {
+        test(`loads one Barcelona image at ${viewport.width}px only after selection`, async ({ page }) => {
+            const requests: string[] = [];
+            page.on("request", request => {
+                if (request.url().includes("/barcelona-cover")) requests.push(request.url());
+            });
+            await page.setViewportSize(viewport);
+            await page.goto("./");
+            const cover = page.locator("header.relative img[fetchpriority=high]");
+            await expect(cover).toHaveAttribute("src", /lisbon\.webp$/);
+            expect(requests).toHaveLength(0);
+            await page.getByRole("button", {name: "Portada siguiente"}).click();
+            await expect(cover).toHaveAttribute("src", /barcelona-cover\.webp$/);
+            const density = await cover.evaluate(async (image: HTMLImageElement) => {
+                await image.decode();
+                // Reading the selected file without srcset gives its physical pixel dimensions.
+                const source = new Image();
+                source.src = image.currentSrc;
+                await source.decode();
+                return Math.min(source.naturalWidth / image.clientWidth, source.naturalHeight / image.clientHeight);
+            });
+            expect(density).toBeGreaterThanOrEqual(2);
+            expect(requests).toHaveLength(1);
+        });
+    }
+});

@@ -2,8 +2,7 @@
     <section v-if="city" aria-labelledby="home-hero-title" class="cover relative isolate overflow-hidden text-white">
         <div class="cover-photo absolute right-0 -z-20">
             <OptimizedImage
-                :key="city.id" :src="baseURL + city.imagen" :alt="city.alt"
-                fetchpriority="high" sizes="(max-width: 52rem) 100vw, 78vw" width="1500" height="997"
+                :key="city.id" v-bind="coverImage" :alt="city.alt" fetchpriority="high"
                 class="size-full object-cover object-[50%_62%]"
             />
         </div>
@@ -61,6 +60,18 @@ const localePath = useLocalePath();
 const { destinations, durationChoices, coverDestinations: covers } = useTravelContent();
 const index = ref(0);
 const city = computed(() => covers.value[index.value]);
+const coverImage = computed(() => city.value?.id === "barcelona" ? {
+    src: baseURL + "assets/images/barcelona-cover.webp",
+    width: 4000,
+    height: 2667,
+    // The 3:2 photograph must also cover the slot height (74% of the cover on phones).
+    sizes: "(max-width: 52rem) max(100vw, clamp(48rem, 101svh, 58rem)), max(78vw, clamp(63rem, 129svh, 81rem))",
+} : {
+    src: baseURL + city.value?.imagen,
+    width: 1500,
+    height: 997,
+    sizes: "(max-width: 52rem) 100vw, 78vw",
+});
 </script>
 
 <style scoped>

@@ -136,3 +136,8 @@ pnpm deploy
 The guides are editorial starting points, not live advice about visas, safety,
 prices, or accessibility. Travel photography comes from Unsplash and retains
 author attribution in the interface.
+
+The Barcelona cover uses a 4000 px copy of [Logan Armstrong’s photograph](https://unsplash.com/es/fotos/vista-aerea-de-los-edificios-de-la-ciudad-durante-el-dia-hVhfqhDYciU)
+under the [Unsplash License](https://unsplash.com/license). Its source lives in
+`assets/images` outside the static output. Run `pnpm images:optimize barcelona-cover`
+to rebuild just its AVIF and WebP files. The catalogue keeps the smaller original.
