@@ -2,6 +2,7 @@ import { readdir } from "node:fs/promises";
 import { extname, join, parse } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import photos from "../data/destination-photos.json" with { type: "json" };
 import variants from "../data/image-variants.json" with { type: "json" };
 
 const imagesDirectory = fileURLToPath(new URL("../public/assets/images/", import.meta.url));
@@ -17,9 +18,11 @@ for (const directory of sources) {
         if (requested.length && !requested.includes(name)) continue;
 
         const source = join(directory, file);
-        const original = (await sharp(source).metadata()).width;
+        const { width: original, height } = await sharp(source).metadata();
+        const photo = name.endsWith("-cover") ? photos[name.slice(0, -6)] : undefined;
+        if (photo && photo.height !== height) throw new Error(`Incorrect source height for ${file}`);
         const header = name === "header-bg-1920";
-        const widths = variants[name] ?? (header ? [640, 1440, 1920] : [original]);
+        const widths = photo?.widths ?? variants[name] ?? (header ? [640, 1440, 1920] : [original]);
         if (widths.at(-1) !== original) throw new Error(`Incorrect source width for ${file}`);
 
         for (const width of widths) {
@@ -27,11 +30,10 @@ for (const directory of sources) {
             const basename = fullSize ? name : `${header ? "header-bg" : name}-${width}`;
             const image = sharp(source);
             if (!fullSize) image.resize({ width, withoutEnlargement: true });
-            const cover = name === "barcelona-cover";
             await Promise.all([
-                image.clone().webp({ quality: cover ? 73 : fullSize ? 78 : 76, effort: 5 })
+                image.clone().webp({ quality: photo ? 82 : fullSize ? 78 : 76, effort: 5 })
                     .toFile(join(imagesDirectory, `${basename}.webp`)),
-                image.clone().avif({ quality: cover ? 44 : 50, effort: 5 })
+                image.clone().avif({ quality: photo ? 55 : 50, effort: photo ? 3 : 5 })
                     .toFile(join(imagesDirectory, `${basename}.avif`)),
             ]);
             generated += 2;
