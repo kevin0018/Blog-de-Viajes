@@ -14,7 +14,7 @@ en un itinerario práctico, persistente y compartible.
 
 ## Funcionalidades destacadas
 
-- Filtra 18 destinos por duración, época, presupuesto y estilo de viaje.
+- Filtra destinos por duración, época, presupuesto y estilo de viaje.
 - Consulta la guía rápida de una ciudad, abre la guía completa o ve directamente al itinerario.
 - Construye un itinerario de 1, 3 o 5 días añadiendo, eliminando y reordenando
   paradas.
@@ -114,7 +114,7 @@ http://localhost:3000/Blog-de-Viajes/
 ```bash
 pnpm lint             # ESLint
 pnpm typecheck        # Comprobación de tipos de Nuxt y Vue
-pnpm test             # Seis tests unitarios y de componente
+pnpm test             # Tests unitarios y de componente
 pnpm test:e2e         # Comprobaciones E2E en Chromium
 pnpm images:optimize  # Regenera AVIF y WebP desde los JPG fuente
 pnpm generate         # Genera el sitio estático completo

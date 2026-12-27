@@ -8,4 +8,4 @@ The journal pairs a postmark with a photographic index. Keep the lead story prom
 
 Open each bento photograph as a quick guide with the country, city and credit on the image. Keep the two links to the full guide and itinerary together. On the full page the photograph sits beside the introduction, with a postmark at its edge. Order the stops along a dotted line on paper beside the dark planning controls. Only link to journal stories about that city.
 
-Keep both language codes visible in the masthead and underline the current language. Retain the navigation sheet on narrow screens and respect reduced motion for transitions and scrolling. In the About section, keep the walker on the ridge clear of the text and button.
+Keep both language codes visible in the masthead and underline the current language. Retain the navigation sheet on narrow screens and respect reduced motion for transitions and scrolling. Keep the mountain photograph beside the short homepage introduction. On About, keep route planning within reach before the reader scrolls.
