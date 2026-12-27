@@ -261,10 +261,10 @@ const handleDialogClick = (event: MouseEvent) => {
 type FilterValue = "all" | "short" | "medium" | "long" | TravelSeason | TravelBudget | TravelStyle;
 type FilterKey = "duration" | "season" | "budget" | "style";
 
-const duration = ref<FilterValue>("all");
-const season = ref<FilterValue>("all");
-const budget = ref<FilterValue>("all");
-const style = ref<FilterValue>("all");
+const duration = useState<FilterValue>("destinations:duration", () => "all");
+const season = useState<FilterValue>("destinations:season", () => "all");
+const budget = useState<FilterValue>("destinations:budget", () => "all");
+const style = useState<FilterValue>("destinations:style", () => "all");
 const filterModels: Record<FilterKey, typeof duration> = { duration, season, budget, style };
 const filters = computed<readonly { key: FilterKey; label: string; options: readonly { value: FilterValue; label: string }[] }[]>(() => [
     { key: "duration", label: t("filters.duration"), options: [

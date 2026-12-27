@@ -44,7 +44,7 @@ const localePath = useLocalePath();
 const {locale, t} = useI18n();
 const {articles} = useTravelContent();
 const filters = ["all", "cities", "planning"] as const;
-const selected = ref<typeof filters[number]>("all");
+const selected = useState<typeof filters[number]>("journal:filter", () => "all");
 const posts = computed(() => articles.value.filter(post =>
     selected.value === "all" || Boolean(post.destinationId) === (selected.value === "cities"),
 ));

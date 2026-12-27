@@ -1,7 +1,7 @@
 <template>
     <header ref="headerElement" class="relative bg-spain-paper">
         <div class="text-white" :class="home ? 'absolute inset-x-0 top-0 z-10' : 'bg-spain-red'">
-            <AppMasthead :links="navLinks" :menu-open="mobileMenuOpen" @toggle="toggleMobileMenu"/>
+            <AppMasthead :inert="showStickyHeader" :links="navLinks" :menu-open="mobileMenuOpen" @toggle="toggleMobileMenu"/>
         </div>
         <TravelCover v-if="home"/>
     </header>
@@ -84,7 +84,7 @@
                     </nav>
 
                     <nuxt-link
-                        :to="switchLocalePath(otherLocale)"
+                        :to="switchLocalePath(otherLocale)" :lang="otherLocale" :hreflang="otherLocale"
                         class="mt-4 flex min-h-14 touch-manipulation items-center justify-between rounded-2xl bg-spain-yellow px-5 font-semibold text-spain-ink transition-transform active:scale-[0.985]"
                         @click="closeMobileMenu"
                     >

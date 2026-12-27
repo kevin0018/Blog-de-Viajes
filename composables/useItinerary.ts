@@ -103,7 +103,7 @@ export const useItinerary = (
             paradas: selectedStopIds.value.join(","),
         };
 
-        await router.replace({ query });
+        await router.replace({ query, hash: route.hash });
 
         try {
             await navigator.clipboard.writeText(window.location.href);
@@ -126,6 +126,7 @@ export const useItinerary = (
 
         if (typeof route.query.dias === "string" || typeof route.query.paradas === "string") {
             void router.replace({
+                hash: route.hash,
                 query: {
                     ...route.query,
                     dias: String(days.value),

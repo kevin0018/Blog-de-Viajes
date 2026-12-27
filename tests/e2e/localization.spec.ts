@@ -67,3 +67,37 @@ test("uses the same touch-friendly navigation from the sticky header", async ({p
     await expect(panel).toBeHidden();
     expect(await page.evaluate(() => document.body.style.overflow)).toBe("");
 });
+
+test("retains the city filter when switching from a narrow masthead", async ({page}) => {
+    await page.setViewportSize({width: 320, height: 720});
+    await page.goto("en/destinations");
+    await page.getByRole("combobox").first().selectOption("long");
+    const switcher = page.getByRole("group", {name: "Language"}).getByRole("link", {name: "Ver en español"});
+    expect((await switcher.boundingBox())?.width).toBeGreaterThanOrEqual(44);
+    await switcher.click();
+    await expect(page).toHaveURL(/\/Blog-de-Viajes\/destinations$/);
+    await expect(page.getByRole("combobox").first()).toHaveValue("long");
+    await expect(page.locator("html")).toHaveAttribute("lang", "es-ES");
+});
+
+test.describe("explicit language preference", () => {
+    test.use({locale: "es-ES"});
+
+    test("switches the current itinerary by keyboard and remembers the chosen language", async ({page}) => {
+        await page.emulateMedia({reducedMotion: "reduce"});
+        await page.goto("destinations/london?dias=5&paradas=greenwich,westminster#itinerary");
+        await expect(page.getByText("2 paradas · 5 días")).toBeVisible();
+        const sticky = page.locator("header.fixed");
+        const language = sticky.getByRole("group", {name: "Idioma"});
+        await expect(language.locator("[aria-current=true]")).toContainText("Español");
+        await language.getByRole("link", {name: "View in English"}).press("Enter");
+        await expect(page).toHaveURL(/\/en\/destinations\/london\?dias=5&paradas=greenwich,westminster#itinerary$/);
+        await expect(page.getByText("2 stops · 5 days")).toBeVisible();
+        await expect(page.locator("#itinerary ol h3")).toHaveText(["Greenwich", "Westminster"]);
+        await page.getByRole("button", {name: "Move Westminster up"}).click();
+        await expect(page).toHaveURL(/paradas=westminster,greenwich#itinerary$/);
+        await page.goto("./");
+        await expect(page.locator("html")).toHaveAttribute("lang", "en-GB");
+        await expect(page).toHaveURL(/\/en\/?$/);
+    });
+});
