@@ -3,13 +3,10 @@ import {expect, test} from "@playwright/test";
 test("takes readers from the author's introduction to the Kyoto walk", async ({page}) => {
     await page.setViewportSize({width: 390, height: 844});
     await page.goto("en/");
-    const intro = page.locator("main section").filter({has: page.getByRole("heading", {name: "About me"})});
-    await expect(intro).toContainText("Hey, I’m Kevin, the developer behind this website.");
-    const photo = intro.getByRole("img");
-    await photo.scrollIntoViewIfNeeded();
-    await photo.evaluate((image: HTMLImageElement) => image.decode());
-    expect((await photo.boundingBox())!.width).toBeLessThan(195);
-    await intro.getByRole("link", {name: "Meet the author", exact: true}).click();
+    await expect(page.locator("main a[href$='/about']")).toHaveCount(0);
+    await expect(page.locator("main section").last().getByRole("heading", {name: "From the journal"})).toBeVisible();
+    await page.getByRole("button", {name: "Open or close navigation"}).click();
+    await page.locator("#mobile-navigation").getByRole("link", {name: /About/}).click();
     await expect(page).toHaveURL(/\/en\/about$/);
     await expect(page.getByRole("heading", {level: 1, name: "Hey, I’m Kevin, the developer behind this website.", exact: true})).toBeVisible();
     const plan = page.getByRole("link", {name: "Plan my route"});

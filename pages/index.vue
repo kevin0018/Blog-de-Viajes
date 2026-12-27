@@ -61,24 +61,6 @@
             </div>
         </section>
 
-        <section class="mx-auto max-w-[90rem] px-[clamp(1.25rem,5vw,5rem)] pb-8 lg:pb-12">
-            <div class="grid grid-cols-[1fr_39%] items-center gap-x-4 gap-y-2 sm:gap-y-3 border-t border-spain-sand pt-7 sm:grid-cols-[minmax(0,0.7fr)_1fr] sm:gap-x-8 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-x-16 lg:pt-10">
-                <AboutPhoto compact class="col-start-2 row-start-1 row-span-2 sm:col-start-1"/>
-                <h2 class="section-title col-start-1 row-start-1 text-[clamp(1.8rem,8vw,2.25rem)] font-bold leading-tight tracking-tight self-end sm:col-start-2 lg:text-5xl">
-                    {{ $t('home.aboutTitle') }}
-                </h2>
-                <div class="col-start-1 row-start-2 self-start sm:col-start-2">
-                    <p class="max-w-xl text-pretty leading-relaxed text-spain-ink/80 sm:text-lg">
-                        {{ $t('home.aboutCopy') }}
-                    </p>
-                    <NuxtLink :to="localePath('/about')" class="mt-2 inline-flex items-center gap-2 text-sm sm:text-base sm:gap-3 border-b border-spain-red py-3 font-bold text-spain-red hover:text-spain-wine focus-visible:outline-spain-wine">
-                        {{ $t('home.aboutCta') }}
-                        <Icon name="mdi:arrow-right" class="size-5"/>
-                    </NuxtLink>
-                </div>
-            </div>
-        </section>
-
         <button
             v-if="showBackTop" :aria-label="$t('common.backTop')"
             class="fixed right-6 bottom-8 z-10 rounded-full bg-spain-red p-3 text-white shadow-lg hover:bg-spain-wine"
