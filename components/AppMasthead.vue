@@ -1,5 +1,5 @@
 <template>
-    <nav class="relative mx-auto flex h-[4.5rem] max-w-[90rem] items-center justify-between px-5 sm:px-8 lg:px-12">
+    <nav class="relative mx-auto flex h-[4.5rem] max-w-[90rem] items-center justify-between px-[clamp(1.25rem,5vw,5rem)] sm:h-20">
         <nuxt-link
             :to="localePath('/')"
             :aria-label="$t('nav.home')"
@@ -12,7 +12,7 @@
                 height="40"
                 class="h-10 w-10"
             >
-            <span class="font-display text-2xl font-bold tracking-tight">{{ $t('brand') }}</span>
+            <span class="font-display text-2xl font-bold sm:text-3xl tracking-tight">{{ $t('brand') }}</span>
         </nuxt-link>
 
         <div class="hidden items-center gap-8 font-medium lg:flex">

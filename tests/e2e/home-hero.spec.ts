@@ -14,8 +14,8 @@ test("server-renders the travel planner without overflowing on mobile", async ({
     expect(response?.status()).toBe(200);
     expect(await response?.text()).toContain('id="home-hero-title"');
 
-    await expect(page.getByRole("heading", { name: "Traza el viaje antes de salir." })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Empezar una ruta" })).toHaveAttribute(
+    await expect(page.getByRole("heading", { name: "¿Adónde nos vamos?" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Explorar destinos" })).toHaveAttribute(
         "href",
         "/Blog-de-Viajes/destinations",
     );
@@ -23,6 +23,10 @@ test("server-renders the travel planner without overflowing on mobile", async ({
         "href",
         "/Blog-de-Viajes/",
     );
+
+    const cover = page.locator("header.relative img[fetchpriority=high]");
+    await expect.poll(() => cover.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    expect(await cover.evaluate((image: HTMLImageElement) => image.currentSrc)).toMatch(/lisbon-960\.(avif|webp)$/);
 
     const viewport = await page.evaluate(() => ({
         clientWidth: document.documentElement.clientWidth,
@@ -38,7 +42,9 @@ test("keeps the home experience still when reduced motion is requested", async (
     const title = page.locator("#home-hero-title");
     await expect(title).toBeVisible();
     await expect(title).toHaveCSS("animation-name", "none");
-    await page.getByRole("link", { name: "Barcelona", exact: true }).click();
+    await expect(page.getByRole("link", { name: "Lisboa, Portugal" })).toBeVisible();
+    await page.getByRole("button", { name: "Portada siguiente" }).click();
+    await page.getByRole("link", { name: "Barcelona, España" }).click();
     await expect(page.getByRole("heading", { name: "Barcelona", exact: true })).toBeVisible();
 });
 
@@ -46,7 +52,7 @@ test("does not reset a manual scroll after opening the travel journal", async ({
     await page.goto("/");
     await page.getByRole("link", { name: "Leer el cuaderno" }).click();
     await expect(page).toHaveURL(/\/blog$/);
-    await expect(page.getByRole("heading", { name: "Antes de cerrar la maleta" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Cuaderno de viaje" })).toBeVisible();
 
     await page.evaluate(() => window.scrollTo(0, 600));
     await page.waitForTimeout(500);

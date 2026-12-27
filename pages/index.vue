@@ -1,200 +1,140 @@
 <template>
     <div>
-        <section id="destinos-home" class="scroll-mt-20 px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
-                <div class="mx-auto max-w-[90rem]">
-                    <div v-reveal class="mb-9 flex flex-col gap-4 border-b border-spain-sand pb-6 lg:flex-row lg:items-end lg:justify-between">
-                        <div>
-                            <h2 class="section-title text-[2.45rem] font-bold leading-[0.95] sm:text-4xl">{{ $t('home.destinationsTitle') }}</h2>
-                        </div>
-                        <p class="max-w-xl text-sm leading-6 text-spain-ink/70 sm:text-base">
-                            {{ $t('home.destinationsCopy') }}
-                        </p>
-                    </div>
-
-                    <div class="relative">
-                        <button
-                            :aria-label="$t('home.previousDestinations')"
-                            class="absolute -left-2 top-1/2 z-10 -translate-y-1/2 rounded-full bg-spain-wine p-2 text-white shadow-lg transition hover:bg-spain-yellow hover:text-spain-ink xl:hidden"
-                            @click="scrollLeft"
-                        >
-                            <Icon name="mdi:chevron-left" class="h-6 w-6"/>
-                        </button>
-                        <button
-                            :aria-label="$t('home.moreDestinations')"
-                            class="absolute -right-2 top-1/2 z-10 -translate-y-1/2 rounded-full bg-spain-wine p-2 text-white shadow-lg transition hover:bg-spain-yellow hover:text-spain-ink xl:hidden"
-                            @click="scrollRight"
-                        >
-                            <Icon name="mdi:chevron-right" class="h-6 w-6"/>
-                        </button>
-
-                        <div
-                            ref="carousel"
-                            class="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-1 pb-3 xl:grid xl:grid-cols-4 xl:gap-6 xl:overflow-visible xl:px-0"
-                        >
-                            <article
-                                v-for="(destino, index) in destinos"
-                                :key="index"
-                                v-reveal="index * 90"
-                                class="group flex w-[82vw] max-w-80 flex-shrink-0 snap-center flex-col overflow-hidden border-b border-spain-sand sm:w-80 xl:w-auto xl:max-w-none"
-                            >
-                                <div class="overflow-hidden">
-                                    <OptimizedImage
-                                        :src="`${baseURL}${destino.imagen}`"
-                                        :alt="destino.nombre"
-                                        width="640"
-                                        height="420"
-                                        loading="lazy"
-                                        decoding="async"
-                                        class="h-52 w-full object-cover transition duration-500 group-hover:scale-[1.03] xl:h-56"
-                                    />
-                                </div>
-                                <div class="flex flex-1 flex-col py-5">
-                                    <div class="mb-4 flex items-center justify-between gap-3">
-                                        <h3 class="font-display text-3xl font-bold"><NuxtLink :to="localePath(`/destinations/${destino.id}`)" class="hover:text-spain-red hover:underline">{{ destino.nombre }}</NuxtLink></h3>
-                                        <span class="shrink-0 rounded-full bg-spain-yellow/25 px-3 py-1 font-mono text-[0.68rem] font-semibold uppercase tracking-wider text-spain-wine">
-                                            {{ destino.estancia }}
-                                        </span>
-                                    </div>
-                                    <p class="mb-5 text-sm leading-6 text-spain-ink/75">
-                                        {{ destino.descripcion }}
-                                    </p>
-                                    <p class="mt-auto border-t border-spain-sand pt-4 text-xs text-spain-ink/60">
-                                        {{ $t('common.photoBy') }}
-                                        <a
-                                            :href="destino.creditoAutorUrl"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            class="underline hover:text-spain-red"
-                                        >
-                                            {{ destino.autor }}
-                                        </a>
-                                        {{ $t('common.on') }}
-                                        <a
-                                            :href="destino.creditoUnsplashUrl"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            class="underline hover:text-spain-red"
-                                        >
-                                            Unsplash
-                                        </a>
-                                    </p>
-                                </div>
-                            </article>
-                        </div>
-                    </div>
-
-                    <div v-reveal="180" class="mt-8 flex justify-center lg:justify-end">
-                        <nuxt-link
-                            :to="localePath('/destinations')"
-                            class="inline-flex items-center gap-2 rounded-full bg-spain-red px-8 py-3 font-semibold text-white transition hover:bg-spain-wine"
-                        >
-                            {{ $t('home.allDestinations') }}
-                            <Icon name="mdi:arrow-right" class="h-5 w-5"/>
-                        </nuxt-link>
-                    </div>
+        <section id="destinos-home" class="mx-auto max-w-[90rem] scroll-mt-24 px-[clamp(1.25rem,5vw,5rem)] py-12 lg:py-16">
+            <div class="mb-7 flex flex-wrap items-end justify-between gap-5">
+                <div>
+                    <h2 class="section-title text-4xl font-bold leading-tight tracking-tight sm:text-5xl">{{ $t('home.destinationsTitle') }}</h2>
+                    <p class="mt-2 text-spain-ink/75">{{ $t('home.destinationsCopy') }}</p>
                 </div>
+                <div class="flex items-center gap-3">
+                    <NuxtLink :to="localePath('/destinations')" class="mr-3 inline-flex items-center gap-3 py-2 font-bold text-spain-red hover:underline focus-visible:outline-spain-wine">
+                        {{ $t('home.allDestinations') }}
+                        <Icon name="mdi:arrow-right" class="size-5"/>
+                    </NuxtLink>
+                    <button
+                        v-for="step in [-1, 1]" :key="step" type="button"
+                        :aria-label="step < 0 ? $t('home.previousDestinations') : $t('home.moreDestinations')"
+                        class="grid size-11 place-items-center rounded-full border border-spain-red text-spain-red focus-visible:outline-spain-wine hover:bg-spain-red hover:text-white lg:hidden"
+                        @click="moveCarousel(step)"
+                    >
+                        <Icon :name="step < 0 ? 'mdi:arrow-left' : 'mdi:arrow-right'" class="size-5"/>
+                    </button>
+                </div>
+            </div>
+
+            <div ref="carousel" class="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-5 lg:grid lg:grid-cols-4 lg:overflow-visible">
+                <article v-for="city in homeDestinations" :key="city.id" class="group flex w-[78vw] flex-col max-w-80 shrink-0 snap-start lg:w-auto lg:max-w-none">
+                    <div class="relative isolate flex aspect-[4/5] flex-col overflow-hidden bg-spain-ink">
+                        <OptimizedImage
+                            :src="baseURL + city.imagen" :alt="city.alt" width="640" height="800" sizes="(min-width: 64rem) 24vw, 20rem"
+                            loading="lazy" decoding="async" class="absolute inset-0 -z-20 size-full object-cover transition-transform duration-500 group-hover:scale-[1.035]"
+                        />
+                        <div class="absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/15 to-transparent"/>
+                        <span class="absolute top-4 left-4 bg-spain-yellow px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider">{{ city.estancia }}</span>
+                        <div class="mt-auto flex items-end justify-between gap-1 p-5 text-white">
+                            <div>
+                                <p class="relative mb-2 font-mono text-xs uppercase tracking-wider">{{ city.pais }}</p>
+                                <h3 class="text-[clamp(1.65rem,2.4vw,2.25rem)] font-bold leading-tight">
+                                    <NuxtLink :to="localePath(`/destinations/${city.id}`)" class="after:absolute after:inset-0 focus-visible:after:outline-4 focus-visible:after:-outline-offset-4 focus-visible:after:outline-spain-yellow">
+                                        {{ city.nombre }}
+                                    </NuxtLink>
+                                </h3>
+                            </div>
+                            <Icon name="mdi:arrow-top-right" class="pointer-events-none relative size-6 shrink-0"/>
+                        </div>
+                    </div>
+                    <p class="mt-4 flex-1 leading-relaxed text-spain-ink/80">{{ city.descripcion }}</p>
+                    <PhotoCredit :photo="city" class="mt-3 block text-spain-ink/70"/>
+                </article>
+            </div>
         </section>
 
-        <section class="relative flex min-h-[34rem] items-center overflow-hidden px-4 py-20 sm:px-6 lg:min-h-[40rem]">
-                <OptimizedImage
-                    :src="`${baseURL}assets/images/about.webp`"
-                    alt=""
-                    width="1920"
-                    height="1275"
-                    loading="lazy"
-                    decoding="async"
-                    class="absolute inset-0 h-full w-full object-cover object-center"
-                />
-                <div class="absolute inset-0 bg-spain-ink/65"/>
-                <div
-                    class="relative z-10 mx-auto max-w-3xl text-center"
-                >
-                    <h2 class="text-4xl font-bold text-white sm:text-5xl">{{ $t('home.aboutTitle') }}</h2>
-                    <p class="mx-auto mt-6 max-w-2xl text-base leading-7 text-spain-paper/90 sm:text-lg sm:leading-8">
-                        {{ $t('home.aboutCopy') }}
-                    </p>
-                    <nuxt-link
-                        :to="localePath('/about')"
-                        class="mt-8 inline-flex items-center gap-2 rounded-full bg-spain-yellow px-8 py-3 font-semibold text-spain-ink transition-colors hover:bg-spain-paper"
-                    >
-                        {{ $t('home.aboutCta') }}
-                        <Icon name="mdi:arrow-right" class="h-5 w-5"/>
-                    </nuxt-link>
-                </div>
+        <section class="mx-auto max-w-[90rem] px-[clamp(1.25rem,5vw,5rem)] pb-16">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-spain-sand pt-10 pb-6">
+                <h2 class="section-title text-4xl font-bold tracking-tight sm:text-5xl">{{ $t('blog.selection') }}</h2>
+                <NuxtLink :to="localePath('/blog')" class="inline-flex items-center gap-3 py-2 font-bold text-spain-red hover:underline focus-visible:outline-spain-wine">
+                    {{ $t('blog.more') }} <Icon name="mdi:arrow-right" class="size-5"/>
+                </NuxtLink>
+            </div>
+            <div class="grid gap-5 md:grid-cols-2">
+                <JournalCard v-for="post in stories" :key="post.slug" :post="post" class="min-h-80 lg:min-h-96"/>
+            </div>
+        </section>
 
-                <div class="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap text-xs text-white/70">
-                    {{ $t('common.photoBy') }}
-                    <a
-                        href="https://unsplash.com/es/@urban_vintage?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash"
-                        class="underline hover:text-spain-yellow"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Urban Vintage
-                    </a>
-                    {{ $t('common.on') }}
-                    <a
-                        href="https://unsplash.com/es/fotos/fotografia-de-paisaje-de-montana-golpeada-por-los-rayos-del-sol-78A265wPiO4?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash"
-                        class="underline hover:text-spain-yellow"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Unsplash
-                    </a>
-                </div>
+        <section class="relative flex min-h-[22rem] items-center overflow-hidden px-4 py-20 sm:px-6 lg:min-h-[28rem]">
+            <OptimizedImage
+                :src="`${baseURL}assets/images/about-1440.webp`"
+                alt=""
+                width="1440"
+                height="956"
+                loading="lazy"
+                decoding="async"
+                class="absolute inset-0 h-full w-full object-cover object-center"
+            />
+            <div class="absolute inset-0 bg-spain-ink/65"/>
+            <div
+                class="relative z-10 mx-auto max-w-3xl text-center"
+            >
+                <h2 class="text-4xl font-bold text-white sm:text-5xl">{{ $t('home.aboutTitle') }}</h2>
+                <p class="mx-auto mt-6 max-w-2xl text-base leading-7 text-spain-paper/90 sm:text-lg sm:leading-8">
+                    {{ $t('home.aboutCopy') }}
+                </p>
+                <nuxt-link
+                    :to="localePath('/about')"
+                    class="mt-8 inline-flex items-center gap-2 rounded-full bg-spain-yellow px-8 py-3 font-semibold text-spain-ink transition-colors hover:bg-spain-paper"
+                >
+                    {{ $t('home.aboutCta') }}
+                    <Icon name="mdi:arrow-right" class="h-5 w-5"/>
+                </nuxt-link>
+            </div>
+
+            <div class="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap text-xs text-white/70">
+                {{ $t('common.photoBy') }}
+                <a
+                    href="https://unsplash.com/es/@urban_vintage?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash"
+                    class="underline hover:text-spain-yellow"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Urban Vintage
+                </a>
+                {{ $t('common.on') }}
+                <a
+                    href="https://unsplash.com/es/fotos/fotografia-de-paisaje-de-montana-golpeada-por-los-rayos-del-sol-78A265wPiO4?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash"
+                    class="underline hover:text-spain-yellow"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Unsplash
+                </a>
+            </div>
         </section>
 
         <button
-                v-if="mostrarBotonSubir"
-                :aria-label="$t('common.backTop')"
-                class="fixed bottom-20 right-6 bg-spain-red text-white p-4 rounded-full shadow-lg hover:bg-spain-yellow hover:text-spain-ink transition"
-                @click="scrollToTop"
-            >
-                <Icon name="mdi:arrow-up" class="h-6 w-6"/>
+            v-if="showBackTop" :aria-label="$t('common.backTop')"
+            class="fixed right-6 bottom-8 z-10 rounded-full bg-spain-red p-3 text-white shadow-lg hover:bg-spain-wine"
+            @click="scrollToTop"
+        >
+            <Icon name="mdi:arrow-up" class="size-6"/>
         </button>
     </div>
 </template>
+
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from "vue";
 import { toSiteUrl } from "~/utils/site";
 
-// Obtén el baseURL desde la configuración del entorno
 const { app: { baseURL } } = useRuntimeConfig();
 const localePath = useLocalePath();
-const {locale} = useI18n();
-
-const {homeDestinations: destinos} = useTravelContent();
-
-const revealObservers = new WeakMap<HTMLElement, IntersectionObserver>();
-const vReveal = {
-    mounted(element: HTMLElement, binding: { value?: number }) {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-        element.style.setProperty("--reveal-delay", `${binding.value ?? 0}ms`);
-        element.classList.add("reveal-pending");
-
-        const observer = new IntersectionObserver(([entry]) => {
-            if (!entry?.isIntersecting) return;
-            element.classList.add("reveal-visible");
-            observer.disconnect();
-            revealObservers.delete(element);
-        }, { threshold: 0.14 });
-
-        revealObservers.set(element, observer);
-        observer.observe(element);
-    },
-    unmounted(element: HTMLElement) {
-        revealObservers.get(element)?.disconnect();
-        revealObservers.delete(element);
-    },
-};
+const { locale } = useI18n();
+const { homeDestinations, articles } = useTravelContent();
+const stories = computed(() => articles.value.filter(post => ["sydney-from-the-ferry", "pack-light"].includes(post.slug)));
 
 useSeoMeta({
     title: computed(() => locale.value === "en" ? "Travel Journal · Guides and escapes at your own pace" : "Blog de Viajes · Guías y escapadas a tu ritmo"),
     description: computed(() => locale.value === "en" ? "Discover destinations, read practical advice and build an itinerary you can save and share." : "Descubre destinos, lee consejos prácticos y construye un itinerario que puedes guardar y compartir."),
     ogTitle: computed(() => locale.value === "en" ? "Travel Journal · Guides and escapes at your own pace" : "Blog de Viajes · Guías y escapadas a tu ritmo"),
     ogDescription: computed(() => locale.value === "en" ? "Destinations, stories and a planner for creating an escape at your own pace." : "Destinos, lecturas y un planificador para preparar escapadas a tu ritmo."),
-    ogImage: toSiteUrl("assets/images/barcelona.jpg"),
+    ogImage: toSiteUrl("assets/images/lisbon.jpg"),
     ogType: "website",
     twitterCard: "summary_large_image",
 });
@@ -208,71 +148,22 @@ useJsonLd({
     author: { "@type": "Person", name: "Kevin Hernández" },
 });
 
-// Referencia al carrusel
 const carousel = ref<HTMLElement | null>(null);
-
-// Función para desplazar hacia la izquierda
-const scrollLeft = () => {
-    carousel.value?.scrollBy({ left: -300, behavior: "smooth" });
+const motion = (): ScrollBehavior => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+const moveCarousel = (step: number) => {
+    const list = carousel.value;
+    if (!list) return;
+    const [first, second] = list.children;
+    if (!first || !second) return;
+    const distance = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    list.scrollBy({ left: step * distance, behavior: motion() });
 };
 
-// Función para desplazar hacia la derecha
-const scrollRight = () => {
-    carousel.value?.scrollBy({ left: 300, behavior: "smooth" });
+const showBackTop = ref(false);
+const updateBackTop = () => {
+    showBackTop.value = window.scrollY > 300;
 };
-
-// Lógica del botón flotante
-const mostrarBotonSubir = ref(false);
-
-const manejarScroll = () => {
-    mostrarBotonSubir.value = window.scrollY > 300;
-};
-
-const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-};
-
-onMounted(() => {
-    window.addEventListener("scroll", manejarScroll);
-});
-
-onBeforeUnmount(() => {
-    window.removeEventListener("scroll", manejarScroll);
-});
+const scrollToTop = () => window.scrollTo({ top: 0, behavior: motion() });
+onMounted(() => window.addEventListener("scroll", updateBackTop, {passive: true}));
+onBeforeUnmount(() => window.removeEventListener("scroll", updateBackTop));
 </script>
-
-<style scoped>
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · genre: editorial travel notebook · macrostructure: editorial landing · design-system: design.md · designed-as-app */
-
-/* Ocultar scrollbar en navegadores compatibles */
-.no-scrollbar::-webkit-scrollbar {
-    display: none;
-}
-
-.no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-}
-
-.reveal-pending {
-    opacity: 0;
-    transform: translateY(1.5rem);
-}
-
-.reveal-pending.reveal-visible {
-    opacity: 1;
-    transform: translateY(0);
-    transition:
-        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .reveal-pending,
-    .reveal-pending.reveal-visible {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
-}
-</style>
