@@ -57,7 +57,7 @@
                 </NuxtLink>
             </div>
             <div class="grid gap-5 md:grid-cols-2">
-                <JournalCard v-for="post in stories" :key="post.slug" :post="post" class="min-h-80 lg:min-h-96"/>
+                <JournalCard v-for="post in stories" :key="post.slug" :post="post" label-at-top class="min-h-80 lg:min-h-96"/>
             </div>
         </section>
 

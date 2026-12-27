@@ -28,6 +28,16 @@ test("server-renders the travel planner without overflowing on mobile", async ({
     await expect.poll(() => cover.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
     expect(await cover.evaluate((image: HTMLImageElement) => image.currentSrc)).toMatch(/lisbon-960\.(avif|webp)$/);
 
+    const stories = page.locator("main section").filter({ has: page.getByRole("heading", { name: "Del cuaderno" }) });
+    const cards = stories.getByRole("article");
+    await expect(cards).toHaveCount(2);
+    await page.evaluate(() => document.fonts.ready);
+    for (const card of await cards.all()) {
+        const labelBottom = await card.getByRole("paragraph").first().evaluate(el => el.getBoundingClientRect().bottom);
+        const titleTop = await card.getByRole("heading").evaluate(el => el.getBoundingClientRect().top);
+        expect(titleTop - labelBottom).toBeGreaterThanOrEqual(32);
+    }
+
     const viewport = await page.evaluate(() => ({
         clientWidth: document.documentElement.clientWidth,
         scrollWidth: document.documentElement.scrollWidth,

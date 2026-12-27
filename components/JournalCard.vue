@@ -12,10 +12,16 @@
             <span v-if="featured" class="mb-auto bg-spain-yellow px-3 py-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-spain-ink">
                 {{ $t('blog.featured') }}
             </span>
-            <p class="mt-8 bg-black/70 px-2 py-1 font-mono text-xs font-semibold uppercase tracking-widest text-spain-yellow">
+            <p
+                class="bg-black/70 px-2 py-1 font-mono text-xs font-semibold uppercase tracking-widest text-spain-yellow"
+                :class="labelAtTop ? 'mb-auto' : 'mt-8'"
+            >
                 {{ city ? city.nombre + ' · ' : '' }}{{ post.categoria }}
             </p>
-            <h2 class="mt-3 max-w-[19em] text-balance font-bold leading-[1.04]" :class="featured ? 'text-4xl sm:text-5xl lg:text-6xl' : 'text-3xl'">
+            <h2
+                class="max-w-[19em] text-balance font-bold leading-[1.04]"
+                :class="[labelAtTop ? 'mt-10' : 'mt-3', featured ? 'text-4xl sm:text-5xl lg:text-6xl' : 'text-3xl']"
+            >
                 <NuxtLink :to="localePath(`/blog/${post.slug}`)" class="after:absolute after:inset-0 focus-visible:after:outline-4 focus-visible:after:-outline-offset-4 focus-visible:after:outline-spain-yellow">
                     {{ post.titulo }}
                 </NuxtLink>
@@ -35,7 +41,7 @@
 <script setup lang="ts">
 import type { TravelArticle } from "~/types/article";
 
-const props = defineProps<{ post: TravelArticle; featured?: boolean }>();
+const props = defineProps<{ post: TravelArticle; featured?: boolean; labelAtTop?: boolean }>();
 const { app: { baseURL } } = useRuntimeConfig();
 const localePath = useLocalePath();
 const { findDestination } = useTravelContent();
